@@ -28,6 +28,10 @@ export function ContactForm({
         } catch {}
       }}
     >
+      {/* No reCAPTCHA page (it stopped real guests: 21 starts, 0 sends, 19-25 Nov); the hidden
+          _honey field catches bots instead. */}
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
       <input type="hidden" name="_next" value={`https://elvina.com.au/thanks?form=${formName}`} />
       <div className="field-row">
         <div className="field">
