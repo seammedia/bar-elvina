@@ -139,9 +139,41 @@ export type WhatsOnEvent = {
   when: string;
   bookingUrl: string;
   schedules?: EventSchedule[];
+  // One-off events: ISO start and end. They drop off the page after `until`.
+  startDate?: string;
+  until?: string;
 };
 
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
+  // Lucas, WhatsApp 25 Nov 2026: one-off events and French Fridays on this page. Dated events first.
+  {
+    slug: "rose-magnum-long-lunch",
+    name: "Rosé Magnum Long Lunch",
+    image: "/images/whatson-rose-lunch-2026-12.jpg",
+    alt: "Rosé Magnum Long Lunch at Elvina in Avalon Beach, Sunday 13 December",
+    description:
+      "Provence rosé poured from magnums, featuring M de Minuty and Whispering Angel.",
+    price: "$149 per person",
+    priceValue: 149,
+    when: "Sunday 13 December, from 1pm",
+    bookingUrl: "https://www.sevenrooms.com/xcjTaubr",
+    startDate: "2026-12-13T13:00:00+11:00",
+    until: "2026-12-13T16:00:00+11:00",
+  },
+  {
+    slug: "nye-white-party",
+    name: "New Year's Eve White Party",
+    image: "/images/whatson-nye-white-party-2026.jpg",
+    alt: "New Year's Eve White Party at Elvina in Avalon Beach, Thursday 31 December",
+    description:
+      "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
+    price: "$20 online, $25 on the door",
+    priceValue: 20,
+    when: "Thursday 31 December, from 6pm",
+    bookingUrl: "https://www.sevenrooms.com/xjgGhFsa",
+    startDate: "2026-12-31T18:00:00+11:00",
+    until: "2027-01-01T01:00:00+11:00",
+  },
   {
     slug: "aperitivo-time",
     name: "Aperitivo Time",
@@ -195,6 +227,17 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     schedules: [{ days: ["Thursday"], start: "18:00" }],
   },
   {
+    slug: "french-fridays",
+    name: "French Fridays",
+    image: "/images/whatson-french-fridays-2026-11.jpg",
+    alt: "French Fridays at Elvina in Avalon Beach, every Friday 12pm to 6pm",
+    description: "Veuve Clicquot NV $149 a bottle and Whispering Angel $99 a bottle.",
+    price: "From $99 a bottle",
+    when: "Every Friday, 12pm-6pm",
+    bookingUrl: BOOKING_URL,
+    schedules: [{ days: ["Friday"], start: "12:00", end: "18:00" }],
+  },
+  {
     slug: "vino-vinyl-fridays",
     name: "Vino Vinyl Fridays",
     image: "/images/whatson-vinyl.jpg",
@@ -207,20 +250,23 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     schedules: [{ days: ["Friday"], start: "17:00" }],
   },
   // Margie, 21 Oct 2026: Wine Club poster off the page; Sunday Sessions follows Vino Vinyl. The grid is two
-  // across, so the week reads Wagyu (Wed) beside Live Jazz Night (Thu), then Vino Vinyl (Fri) beside Sunday.
+  // across: Wagyu (Wed) beside Live Jazz Night (Thu), then French Fridays beside Vino Vinyl, then Sunday.
   {
     slug: "sunday-sessions",
     name: "Sunday Sessions",
     image: "/images/whatson-sunday-sessions-2026-10.jpg",
-    alt: "Sunday Sessions, long lunches and live music at Elvina in Avalon Beach",
+    alt: "Sunday Sessions, lunch and live music at Elvina in Avalon Beach",
     description:
-      "Long lunches and live music. Doors open at 12pm, with live music from 3pm.",
+      "Lunch and live music. Doors open at 12pm, with live music from 3pm.",
     price: "À la carte food and drinks",
     when: "Every Sunday from 12pm, live music from 3pm",
     bookingUrl: "https://www.sevenrooms.com/xFxztivw",
     schedules: [{ days: ["Sunday"], start: "12:00" }],
   },
 ];
+
+export const currentWhatsOnEvents = () =>
+  WHATS_ON_EVENTS.filter((e) => !e.until || Date.now() < new Date(e.until).getTime());
 
 // Site-wide pop-up (Lucas, 16 Oct 2026: "trigger a pop up ... about new lunches hours, Fri/Sat/Sun 12pm.
 // Potentially a what's on pop up"). Change `id` whenever the message changes so returning visitors see it
@@ -281,32 +327,32 @@ export const BOTTOMLESS = {
 // All five now have dedicated photography supplied by Lucas (June 2026).
 export const ROOMS = [
   {
-    name: "The Dining Room",
-    capacity: "Seats 25 · Stands 30",
+    name: "Dining Room",
+    capacity: "Seats 20 · Stands 30",
     desc: "Our inside dining room. Warm, intimate, the heart of the venue.",
     image: "/images/room-foyer.jpg",
   },
   {
-    name: "The Terrace",
+    name: "Dining Terrace",
     capacity: "Seats 30 · Stands 50",
     desc: "Covered dining with the sea air. Cool in summer, warm in winter.",
     image: "/images/venue-terrace.jpg",
   },
   {
     name: "The Bar",
-    capacity: "Seats 20 · Stands 25",
+    capacity: "Seats 12 · Stands 20",
     desc: "A little bar setting for a drink, a snack, and a slow afternoon.",
     image: "/images/room-bar.jpg",
   },
   {
-    name: "The Private Dining Room",
-    capacity: "Seats 20 · Stands 25",
+    name: "Private Dining Room",
+    capacity: "Seats 25 · Stands 30",
     desc: "A private room at the back, yours for the evening.",
     image: "/images/room-function.jpg",
   },
   {
-    name: "The Garden",
-    capacity: "Seats 20 · Stands 30",
+    name: "Garden Terrace",
+    capacity: "Seats 20 · Stands 40",
     desc: "An open-air garden out back. Long lunches and golden hour.",
     image: "/images/room-garden.jpg",
   },

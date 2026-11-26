@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Re-render hourly so dated What's On events drop off after their date.
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>

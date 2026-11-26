@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Arrow } from "./icons";
-import { WHATS_ON_EVENTS } from "@/lib/config";
+import { currentWhatsOnEvents } from "@/lib/config";
 
 export function WhatsOn({ eagerFirstPoster = false }: { eagerFirstPoster?: boolean }) {
   return (
@@ -9,7 +9,7 @@ export function WhatsOn({ eagerFirstPoster = false }: { eagerFirstPoster?: boole
         <span className="eyebrow">What&apos;s On</span>
         <h2>What&apos;s on in Avalon Beach.</h2>
         <div className="whatson-grid">
-          {WHATS_ON_EVENTS.map((event, index) => (
+          {currentWhatsOnEvents().map((event, index) => (
             <article key={event.slug} id={event.slug} className="whatson-card">
               <a
                 href={event.bookingUrl}

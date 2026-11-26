@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
 import { WhatsOn } from "@/components/whats-on";
 import { Arrow } from "@/components/icons";
-import { BOOKING_URL, BUSINESS, WHATS_ON_EVENTS } from "@/lib/config";
+import { BOOKING_URL, BUSINESS, currentWhatsOnEvents } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "What's On in Avalon Beach | Elvina",
@@ -13,10 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/whats-on" },
 };
 
+// Re-render hourly so dated events drop off after their date.
+export const revalidate = 3600;
+
 export default function WhatsOnPage() {
-  const eventJsonLd = WHATS_ON_EVENTS.map((event) => ({
+  const eventJsonLd = currentWhatsOnEvents().map((event) => ({
     "@context": "https://schema.org",
-    "@type": "EventSeries",
+    "@type": event.startDate ? "Event" : "EventSeries",
+    ...(event.startDate ? { startDate: event.startDate, endDate: event.until } : {}),
     name: event.name,
     description: event.description,
     image: `https://elvina.com.au${event.image}`,
