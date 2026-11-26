@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { BUSINESS } from "@/lib/config";
 import { ENQUIRY_FLAG } from "@/lib/tracking";
 
@@ -14,25 +16,43 @@ export function ContactForm({
   defaultSubject = "Booking enquiry",
   eventFields = false,
 }: Props) {
-  // FormSubmit sends the visitor back to /thanks after it accepts the enquiry; the flag lets
-  // that page count the conversion once, only for a real submission.
+  // The form sends in the background (FormSubmit's AJAX endpoint), so guests never leave the
+  // site or see a FormSubmit or reCAPTCHA page (21 starts, 0 sends, 19-25 Nov). On success they go
+  // to /thanks, where the flag lets that page count the conversion once.
   const formName = eventFields ? "functions" : "contact";
+  const router = useRouter();
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    if (data._honey) return; // bots fill the hidden field
+    delete data._honey;
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${BUSINESS.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data,
+          _subject: `New ${formName === "functions" ? "function" : "website"} enquiry - elvina.com.au`,
+          _template: "table",
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== "true") throw new Error(json.message || "send failed");
+      try {
+        sessionStorage.setItem(ENQUIRY_FLAG, formName);
+      } catch {}
+      router.push(`/thanks?form=${formName}`);
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
-    <form
-      className="contact-form"
-      action={`https://formsubmit.co/${BUSINESS.email}`}
-      method="POST"
-      onSubmit={() => {
-        try {
-          sessionStorage.setItem(ENQUIRY_FLAG, formName);
-        } catch {}
-      }}
-    >
-      {/* No reCAPTCHA page (it stopped real guests: 21 starts, 0 sends, 19-25 Nov); the hidden
-          _honey field catches bots instead. */}
-      <input type="hidden" name="_captcha" value="false" />
+    <form className="contact-form" onSubmit={onSubmit}>
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
-      <input type="hidden" name="_next" value={`https://elvina.com.au/thanks?form=${formName}`} />
       <div className="field-row">
         <div className="field">
           <label htmlFor="name">Name</label>
@@ -92,9 +112,14 @@ export function ContactForm({
         <label htmlFor="message">Message</label>
         <textarea id="message" name="message" required placeholder="Date, headcount, and anything we should know..." />
       </div>
-      <button type="submit" className="btn btn-tan" style={{ alignSelf: "flex-start" }}>
-        Send Message
+      <button type="submit" className="btn btn-tan" style={{ alignSelf: "flex-start" }} disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send Message"}
       </button>
+      {status === "error" && (
+        <p role="alert">
+          Sorry, that didn&apos;t send. Please try again, or email {BUSINESS.email} or call {BUSINESS.phone}.
+        </p>
+      )}
     </form>
   );
 }
