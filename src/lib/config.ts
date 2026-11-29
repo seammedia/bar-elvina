@@ -142,6 +142,8 @@ export type WhatsOnEvent = {
   // One-off events: ISO start and end. They drop off the page after `until`.
   startDate?: string;
   until?: string;
+  // One-off events: when tickets went on sale (schema offers.validFrom). Use the real date, never a guess.
+  onSaleFrom?: string;
 };
 
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
@@ -159,6 +161,8 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     bookingUrl: "https://www.sevenrooms.com/xcjTaubr",
     startDate: "2026-12-13T13:00:00+11:00",
     until: "2026-12-13T16:00:00+11:00",
+    // First published on the website (commit 474a2bd).
+    onSaleFrom: "2026-11-26T13:55:00+11:00",
   },
   {
     slug: "nye-white-party",
@@ -173,6 +177,8 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     bookingUrl: "https://www.sevenrooms.com/xjgGhFsa",
     startDate: "2026-12-31T18:00:00+11:00",
     until: "2027-01-01T01:00:00+11:00",
+    // Tickets on the website pop-up from 4 Nov (commit 3edb6fa).
+    onSaleFrom: "2026-11-04T17:40:00+11:00",
   },
   {
     slug: "aperitivo-time",

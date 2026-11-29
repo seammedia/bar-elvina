@@ -44,10 +44,17 @@ export default function WhatsOnPage() {
       name: BUSINESS.name,
       url: "https://elvina.com.au",
     },
+    // No act is named yet (NYE DJs unconfirmed), so the venue is the performer.
+    performer: {
+      "@type": "Organization",
+      name: BUSINESS.name,
+      url: "https://elvina.com.au",
+    },
     offers: {
       "@type": "Offer",
       url: event.bookingUrl,
       availability: "https://schema.org/InStock",
+      ...(event.onSaleFrom ? { validFrom: event.onSaleFrom } : {}),
       ...(event.priceValue
         ? { price: event.priceValue, priceCurrency: "AUD" }
         : {}),
