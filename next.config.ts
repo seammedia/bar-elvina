@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       { source: "/bottomless-lunch", destination: "/bottomless", permanent: true },
       // Old uploaded menu PDFs / posters (e.g. Elvina-Menu.pdf sitelink)
       { source: "/wp-content/:path*", destination: "/menu", permanent: true },
+      // Canapé menu removed 30 Nov 2026 (Lucas): canapés are in the Functions Pack only
+      { source: "/menus/canapes.pdf", destination: "/functions", permanent: false },
     ];
   },
 };

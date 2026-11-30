@@ -64,14 +64,6 @@ export const MENUS = [
     "pages": [
       "/menus/previews/2026-10-13/set-menu-share/page-1.jpg"
     ]
-  },
-  {
-    "name": "Canapés",
-    "desc": "Our canapé selection for events and functions.",
-    "file": "/menus/canapes.pdf",
-    "pages": [
-      "/menus/previews/2026-10-02/canapes/page-1.jpg"
-    ]
   }
 ];
 
