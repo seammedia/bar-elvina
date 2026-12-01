@@ -215,7 +215,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
   {
     slug: "live-jazz-night",
     name: "Live Jazz Night",
-    image: "/images/whatson-jazz-2026-11.jpg",
+    image: "/images/whatson-jazz-2026-12-nonames.jpg",
     alt: "Live Jazz Night at Elvina in Avalon Beach",
     description:
       "Live jazz upstairs every Thursday, plus food and drinks from the kitchen and bar.",
