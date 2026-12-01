@@ -137,6 +137,15 @@ a { color: inherit; text-decoration: none; }
   background: rgba(253, 250, 240, 0.12);
   border-color: var(--off-white);
 }
+.btn-outline {
+  background: transparent;
+  color: var(--burnt-sienna);
+  border-color: var(--burnt-sienna);
+}
+.btn-outline:hover {
+  background: var(--burnt-sienna);
+  color: var(--off-white);
+}
 .btn-dark {
   background: var(--burnt-sienna);
   color: var(--off-white);

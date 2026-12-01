@@ -323,35 +323,86 @@ export const BOTTOMLESS = {
 
 // Five distinct spaces - functions are a key revenue priority.
 // All five now have dedicated photography supplied by Lucas (June 2026).
-export const ROOMS = [
+// Space pages (/functions/<slug>), draft 2 Dec 2026 (Lucas: "EACH space as its own page").
+// Numbers from Lucas, 27 Nov: seated / standing. bookTable = guests can also book it as a table via SevenRooms.
+export type Room = {
+  slug: string; name: string; capacity: string; seated: number; standing: number;
+  desc: string; image: string; gallery: string[]; intro: string; bestFor: string[]; notes: string[]; bookTable: boolean;
+};
+export const ROOMS: Room[] = [
   {
+    slug: "dining-room",
     name: "Dining Room",
     capacity: "Seats 20 · Stands 30",
+    seated: 20, standing: 30,
     desc: "Our inside dining room. Warm, intimate, the heart of the venue.",
     image: "/images/room-foyer.jpg",
+    gallery: ["/images/spaces/dining-room-arched-windows.jpg"],
+    intro: "The heart of Elvina: warm interiors, arched windows and a relaxed coastal feel. Take it for a long lunch or a group dinner, as part of the restaurant or just for your table.",
+    bestFor: ["Celebrations and group dinners", "Long lunches", "Birthdays and anniversaries"],
+    notes: ["Can sit alongside the Dining Terrace for bigger groups"],
+    bookTable: true,
   },
   {
+    slug: "dining-terrace",
     name: "Dining Terrace",
     capacity: "Seats 30 · Stands 50",
+    seated: 30, standing: 50,
     desc: "Covered dining with the sea air. Cool in summer, warm in winter.",
     image: "/images/venue-terrace.jpg",
+    gallery: [],
+    intro: "Afternoon sun, open and airy, and connected to the restaurant. Cool and breezy in summer, heated in the cooler months.",
+    bestFor: ["Long lunches", "Engagement parties", "Group celebrations"],
+    notes: ["Covered, with heating in the cooler months"],
+    bookTable: true,
   },
   {
-    name: "The Bar",
-    capacity: "Seats 12 · Stands 20",
-    desc: "A little bar setting for a drink, a snack, and a slow afternoon.",
-    image: "/images/room-bar.jpg",
-  },
-  {
+    slug: "private-dining-room",
     name: "Private Dining Room",
     capacity: "Seats 25 · Stands 30",
+    seated: 25, standing: 30,
     desc: "A private room at the back, yours for the evening.",
     image: "/images/room-function.jpg",
+    gallery: ["/images/spaces/private-dining-long-table.jpg"],
+    intro: "Elegant and secluded, for birthdays, family celebrations, corporate dinners and long lunches. It opens onto the Garden Terrace and its private bar.",
+    bestFor: ["Intimate private celebrations", "Corporate dinners", "Family milestones"],
+    notes: ["Pair it with the Garden Terrace: 45 seated or 70 standing, with your own bar"],
+    bookTable: false,
   },
   {
+    slug: "garden-terrace",
     name: "Garden Terrace",
     capacity: "Seats 20 · Stands 40",
+    seated: 20, standing: 40,
     desc: "An open-air garden out back. Long lunches and golden hour.",
     image: "/images/room-garden.jpg",
+    gallery: ["/images/spaces/garden-long-table.jpg"],
+    intro: "Open-air, with natural light and sea air, and a private bar with its own drinks service. Made for aperitivo, cocktail parties and golden hour.",
+    bestFor: ["Aperitivo and cocktail parties", "Engagements", "Golden hour drinks"],
+    notes: ["Private bar with dedicated drinks service", "Pair it with the Private Dining Room: 45 seated or 70 standing"],
+    bookTable: false,
+  },
+  {
+    slug: "the-bar",
+    name: "The Bar",
+    capacity: "Seats 12 · Stands 20",
+    seated: 12, standing: 20,
+    desc: "A little bar setting for a drink, a snack, and a slow afternoon.",
+    image: "/images/room-bar.jpg",
+    gallery: ["/images/venue-bar.jpg"],
+    intro: "Social and lively, with the DJ decks by the window. Small drinks-led gatherings that can run into the evening.",
+    bestFor: ["Smaller drinks-led events", "After-work drinks", "Pre-dinner aperitivo"],
+    notes: ["DJ by arrangement"],
+    bookTable: true,
   },
 ];
+
+// Whole-venue hire page (/functions/exclusive-hire). Numbers from Lucas, 27 Nov.
+export const EXCLUSIVE_HIRE = {
+  slug: "exclusive-hire",
+  name: "Exclusive Venue Hire",
+  seated: 80, standing: 150,
+  image: "/images/hero-terrace.jpg",
+  intro: "The whole venue, every space, completely private. For weddings and big celebrations, including Mondays and Tuesdays when we're closed to the public.",
+  bestFor: ["Weddings and receptions", "Milestone birthdays", "End-of-year parties"],
+};
