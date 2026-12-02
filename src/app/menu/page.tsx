@@ -82,6 +82,7 @@ export default function MenuPage() {
                     <h3>{m.name}</h3>
                     <span className="count">{m.price}</span>
                   </div>
+                  <p className="set-menu-min">{m.min}</p>
                   {m.items.map((course, i) => (
                     <ul key={i} className="set-menu-course">
                       {course.map((dish) => <li key={dish}>{dish}</li>)}

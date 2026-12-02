@@ -2063,3 +2063,4 @@ footer {
 @media (max-width: 900px) { .menu-cats-3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .menu-cats-3 { grid-template-columns: 1fr; } }
 .set-menu .menu-cat-h .count { font-family: var(--display); font-style: normal; font-size: 20px; letter-spacing: 0.04em; color: var(--sundial); }
+.set-menu-min { font-family: var(--mono); font-style: italic; font-size: 13px; color: var(--sundial-deep); margin: 6px 0 0; }

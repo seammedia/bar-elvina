@@ -55,10 +55,12 @@ export const FOOD: MenuGroup[] = [
 ];
 
 // Restaurant set menus. Names from the Dec 2026 Functions Pack; dishes from "December '26 Set Menus.pdf".
-export const SET_MENUS: { name: string; price: string; items: string[][]; dessert: string }[] = [
+// Minimums from Margie's "Summer Menu.png" (WhatsApp 2 Dec 4:34 pm, the same page as the a la carte).
+export const SET_MENUS: { name: string; price: string; min: string; items: string[][]; dessert: string }[] = [
   {
     name: "The Elvina Table",
     price: "$69 pp",
+    min: "Minimum 2 guests",
     items: [
       [
         "Chargrilled Roast Garlic Bread",
@@ -77,6 +79,7 @@ export const SET_MENUS: { name: string; price: string; items: string[][]; desser
   {
     name: "The Mediterranean Feast",
     price: "$89 pp",
+    min: "Minimum 4 guests",
     items: [
       [
         "Chargrilled Roast Garlic Bread",
