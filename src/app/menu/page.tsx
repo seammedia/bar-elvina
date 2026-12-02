@@ -39,7 +39,7 @@ export default function MenuPage() {
             >
               Book a Table
             </a>
-            <a href="/bottomless" className="btn btn-dark btn-lg">Bottomless</a>
+            <a href="/whats-on" className="btn btn-dark btn-lg">What&apos;s On</a>
           </div>
         </div>
       </section>

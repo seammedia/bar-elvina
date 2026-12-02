@@ -12,9 +12,9 @@ const items = [
     cta: "View Menu →",
   },
   {
-    name: "Bottomless",
-    desc: "Signature banquet plus two hours of spritzes, beer, bubbles and house wines.",
-    href: "/bottomless",
+    name: "What's On",
+    desc: "Aperitivo, Wagyu Wednesday, live jazz on Thursdays and French Fridays.",
+    href: "/whats-on",
     cta: "View Page →",
   },
   {

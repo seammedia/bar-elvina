@@ -188,18 +188,6 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     ],
   },
   {
-    slug: "bottomless",
-    name: "Bottomless Lunch & Dinner",
-    image: "/images/whatson-bottomless-pink.jpg",
-    alt: "Bottomless lunch and dinner at Elvina in Avalon Beach",
-    description:
-      "A signature banquet with two hours of free-flowing spritzes, beer, bubbles and house wine.",
-    price: "$99 per person",
-    priceValue: 99,
-    when: "Lunch and dinner sittings",
-    bookingUrl: "https://www.sevenrooms.com/xmpcVvXn",
-  },
-  {
     slug: "wagyu-wednesday",
     name: "Wagyu Wednesday",
     image: "/images/whatson-wagyu.jpg",
@@ -308,17 +296,9 @@ export const POPUP = {
     { day: "Fri", open: "From 12pm", items: ["French Fridays, 12-6pm", "Aperitivo 3-6pm", "Vino Vinyl Fridays from 5pm"] },
     { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
     { day: "Sun", open: "From 12pm", items: ["Sunday Sessions, live music from 3pm"] },
-    { day: "Daily", open: "", items: ["Bottomless, $99pp"] },
   ] as { day: string; open: string; items: string[] }[],
   delayMs: 1200,
   hideForDays: 7,
-};
-
-export const BOTTOMLESS = {
-  price: "$99",
-  duration: "2 hours",
-  minimum: "Smaller groups on request",
-  description: "A signature banquet with two hours of spritzes, beer, bubbles and house wines.",
 };
 
 // Five distinct spaces - functions are a key revenue priority.
