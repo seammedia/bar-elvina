@@ -159,7 +159,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
   {
     slug: "nye-white-party",
     name: "New Year's Eve White Party",
-    image: "/images/whatson-nye-white-party-2026.jpg",
+    image: "/images/whatson-nye-white-party-2026-12.jpg", // Margie's poster, page 1 only (2 Dec: "Just use the first one")
     alt: "New Year's Eve White Party at Elvina in Avalon Beach, Thursday 31 December",
     description:
       "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
