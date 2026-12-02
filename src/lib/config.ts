@@ -197,7 +197,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     price: "$33",
     priceValue: 33,
     when: "Every Wednesday from 5pm",
-    bookingUrl: "https://www.sevenrooms.com/xov8ekXe",
+    bookingUrl: BOOKING_URL, // SevenRooms offer xov8ekXe cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Wednesday"], start: "17:00" }],
   },
   {
@@ -209,7 +209,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
       "Live jazz upstairs every Thursday, plus food and drinks from the kitchen and bar.",
     price: "À la carte food and drinks",
     when: "Every Thursday from 6pm",
-    bookingUrl: "https://www.sevenrooms.com/xtWtUeWJ",
+    bookingUrl: BOOKING_URL, // SevenRooms offer xtWtUeWJ cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Thursday"], start: "18:00" }],
   },
   {
@@ -232,7 +232,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
       "Drinks, tunes and food upstairs, with music by Luke Tommy G, aka Luke Warm.",
     price: "À la carte food and drinks",
     when: "Every Friday from 5pm",
-    bookingUrl: "https://www.sevenrooms.com/x1kaQXh3",
+    bookingUrl: BOOKING_URL, // SevenRooms offer x1kaQXh3 cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Friday"], start: "17:00" }],
   },
   // Margie, 21 Oct 2026: Wine Club poster off the page; Sunday Sessions follows Vino Vinyl. The grid is two
@@ -246,7 +246,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
       "Lunch and live music. Doors open at 12pm, with live music from 3pm.",
     price: "À la carte food and drinks",
     when: "Every Sunday from 12pm, live music from 3pm",
-    bookingUrl: "https://www.sevenrooms.com/xFxztivw",
+    bookingUrl: BOOKING_URL, // SevenRooms offer xFxztivw cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Sunday"], start: "12:00" }],
   },
 ];
