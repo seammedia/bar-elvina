@@ -31,7 +31,7 @@ export const FOOD: MenuGroup[] = [
   {
     title: "Larger plates",
     items: [
-      { name: "Pasta alla Vodka with Stracciatella", price: "28" },
+      { name: "Pasta alla Vodka, Stracciatella", price: "28" },
       { name: "Market Fish, White Bean Puree, Pine Nuts, Dill", price: "39" },
       { name: "Spatchcock, Chargrilled Peach, Fennel, Mint", price: "49" },
       { name: "250g Tajima Wagyu Rump MB4+, Eschalot Butter, Garden Leaves", price: "49" },
@@ -85,6 +85,7 @@ export const SET_MENUS: { name: string; price: string; min: string; items: strin
         "Chargrilled Roast Garlic Bread",
         "Marinated Tuscan Olives",
         "White Bean Dip, Fried Capers, Herb Oil",
+        "Taramasalata, Bottarga",
       ],
       ["Jersey Halloumi, Honey, Hazelnut", "Jamon Croquettes, Piquillo Pepper Aioli"],
       [

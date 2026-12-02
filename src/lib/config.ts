@@ -14,10 +14,10 @@ export const FUNCTION_PACK_URL = "/elvina-function-pack.pdf";
 export const MENUS = [
   {
     "name": "Food Menu",
-    "desc": "Our summer a la carte menu.",
+    "desc": "Our summer a la carte menu and set menus.",
     "file": "/menus/a-la-carte.pdf",
     "pages": [
-      "/menus/previews/2026-12-02/a-la-carte/page-1.jpg"
+      "/menus/previews/2026-12-02-v2/food-menu/page-1.jpg"
     ]
   },
   {
@@ -38,7 +38,7 @@ export const MENUS = [
     "desc": "Our current wine list.",
     "file": "/menus/wine-list.pdf",
     "pages": [
-      "/menus/previews/2026-12-02/wine-list/page-1.jpg"
+      "/menus/previews/2026-12-02-v2/wine-list/page-1.jpg"
     ]
   },
   {
@@ -47,22 +47,6 @@ export const MENUS = [
     "file": "/menus/kids-menu.pdf",
     "pages": [
       "/menus/previews/2026-10-02/kids-menu/page-1.jpg"
-    ]
-  },
-  {
-    "name": "$69 Elvina Table",
-    "desc": "Our sharing menu for a relaxed gathering.",
-    "file": "/menus/set-menu-gather.pdf",
-    "pages": [
-      "/menus/previews/2026-12-02/set-menu-gather/page-1.jpg"
-    ]
-  },
-  {
-    "name": "$89 Mediterranean Feast",
-    "desc": "The fuller Elvina sharing experience.",
-    "file": "/menus/set-menu-share.pdf",
-    "pages": [
-      "/menus/previews/2026-12-02/set-menu-share/page-1.jpg"
     ]
   }
 ];
