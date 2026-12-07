@@ -185,18 +185,6 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     schedules: [{ days: ["Wednesday"], start: "17:00" }],
   },
   {
-    slug: "live-jazz-night",
-    name: "Live Jazz Night",
-    image: "/images/whatson-jazz-2026-12-nonames.jpg",
-    alt: "Live Jazz Night at Elvina in Avalon Beach",
-    description:
-      "Live jazz upstairs every Thursday, plus food and drinks from the kitchen and bar.",
-    price: "À la carte food and drinks",
-    when: "Every Thursday from 6pm",
-    bookingUrl: BOOKING_URL, // SevenRooms offer xtWtUeWJ cancelled 2 Dec 2026 (Lucas)
-    schedules: [{ days: ["Thursday"], start: "18:00" }],
-  },
-  {
     slug: "french-fridays",
     name: "French Fridays",
     image: "/images/whatson-french-fridays-2026-11.jpg",
@@ -218,20 +206,6 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     when: "Every Friday from 5pm",
     bookingUrl: BOOKING_URL, // SevenRooms offer x1kaQXh3 cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Friday"], start: "17:00" }],
-  },
-  // Margie, 21 Oct 2026: Wine Club poster off the page; Sunday Sessions follows Vino Vinyl. The grid is two
-  // across: Wagyu (Wed) beside Live Jazz Night (Thu), then French Fridays beside Vino Vinyl, then Sunday.
-  {
-    slug: "sunday-sessions",
-    name: "Sunday Sessions",
-    image: "/images/whatson-sunday-sessions-2026-10.jpg",
-    alt: "Sunday Sessions, lunch and live music at Elvina in Avalon Beach",
-    description:
-      "Lunch and live music. Doors open at 12pm, with live music from 3pm.",
-    price: "À la carte food and drinks",
-    when: "Every Sunday from 12pm, live music from 3pm",
-    bookingUrl: BOOKING_URL, // SevenRooms offer xFxztivw cancelled 2 Dec 2026 (Lucas)
-    schedules: [{ days: ["Sunday"], start: "12:00" }],
   },
 ];
 
@@ -273,13 +247,13 @@ export const POPUP = {
   // in the 4 Oct folder is a different photo).
   image: "/images/popup-drinks-2026-10.jpg" as string | null,
   imageAlt: "Spritzes and cocktails in the sun at Elvina",
-  // Day by day, like Lucas's October What's On flyer (16 Oct email). Jazz moves to 6pm from the week of 19 Oct.
+  // Day by day, like Lucas's October What's On flyer (16 Oct email). Thursday and Sunday music acts ended 7 Dec 2026; Sunday lunch stays.
   days: [
     { day: "Wed", open: "From 3pm", items: ["Aperitivo 3-6pm", "Wagyu Wednesday, $33"] },
-    { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm", "Live Jazz Night from 6pm"] },
+    { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm"] },
     { day: "Fri", open: "From 12pm", items: ["French Fridays, 12-6pm", "Aperitivo 3-6pm", "Vino Vinyl Fridays from 5pm"] },
     { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
-    { day: "Sun", open: "From 12pm", items: ["Sunday Sessions, live music from 3pm"] },
+    { day: "Sun", open: "From 12pm", items: ["Sunday lunch"] },
   ] as { day: string; open: string; items: string[] }[],
   delayMs: 1200,
   hideForDays: 7,
