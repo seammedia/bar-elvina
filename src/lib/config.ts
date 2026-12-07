@@ -125,22 +125,6 @@ export type WhatsOnEvent = {
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
   // Lucas, WhatsApp 25 Nov 2026: one-off events and French Fridays on this page. Dated events first.
   {
-    slug: "rose-magnum-long-lunch",
-    name: "Rosé Magnum Long Lunch",
-    image: "/images/whatson-rose-lunch-2026-12.jpg",
-    alt: "Rosé Magnum Long Lunch at Elvina in Avalon Beach, Sunday 13 December",
-    description:
-      "Provence rosé poured from magnums, featuring M de Minuty and Whispering Angel.",
-    price: "$149 per person",
-    priceValue: 149,
-    when: "Sunday 13 December, from 1pm",
-    bookingUrl: "https://www.sevenrooms.com/xcjTaubr",
-    startDate: "2026-12-13T13:00:00+11:00",
-    until: "2026-12-13T16:00:00+11:00",
-    // First published on the website (commit 474a2bd).
-    onSaleFrom: "2026-11-26T13:55:00+11:00",
-  },
-  {
     slug: "nye-white-party",
     name: "New Year's Eve White Party",
     image: "/images/whatson-nye-white-party-2026-12.jpg", // Margie's poster, page 1 only (2 Dec: "Just use the first one")
@@ -219,20 +203,12 @@ export const POPUP = {
   enabled: true,
   // Lucas, 4 Nov 2026: "revise the pop up ... do better with current offers". Leads with the one-off events,
   // then every current offer. Each feature block hides itself after its `until`.
-  // 11 Nov: Rosé Magnum Long Lunch added (Lucas's email 12:12 pm, link xcjTaubr; SevenRooms books Sun 13 Dec).
-  id: "whats-on-rose-lunch-2026-11-11",
+  // 8 Dec: Rosé Magnum Long Lunch cancelled (Lucas, WhatsApp 9:07 am), so the pop-up leads with NYE.
+  id: "whats-on-nye-2026-12-08",
   eyebrow: "",
   title: "What's on at Elvina",
   body: "",
   features: [
-    {
-      label: "Sunday 13 December",
-      title: "Rosé Magnum Long Lunch",
-      text: "Provence rosé poured from magnums, featuring M de Minuty and Whispering Angel. From 1pm, $149 per person.",
-      href: "https://www.sevenrooms.com/xcjTaubr",
-      cta: "Book a Table",
-      until: "2026-12-13T16:00:00+11:00",
-    },
     {
       label: "New Year's Eve",
       title: "White Party",
