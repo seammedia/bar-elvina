@@ -13,7 +13,7 @@ const items = [
   },
   {
     name: "What's On",
-    desc: "Aperitivo, Wagyu Wednesday, live jazz on Thursdays and French Fridays.",
+    desc: "Aperitivo, Wagyu Wednesday, French Fridays and Vino Vinyl Fridays.",
     href: "/whats-on",
     cta: "View Page →",
   },
