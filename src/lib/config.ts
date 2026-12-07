@@ -253,7 +253,7 @@ export const POPUP = {
     { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm"] },
     { day: "Fri", open: "From 12pm", items: ["French Fridays, 12-6pm", "Aperitivo 3-6pm", "Vino Vinyl Fridays from 5pm"] },
     { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
-    { day: "Sun", open: "From 12pm", items: ["Long lunches"] },
+    { day: "Sun", open: "From 12pm", items: ["Sunday lunch"] },
   ] as { day: string; open: string; items: string[] }[],
   delayMs: 1200,
   hideForDays: 7,
