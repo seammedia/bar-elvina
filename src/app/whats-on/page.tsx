@@ -3,6 +3,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
 import { WhatsOn } from "@/components/whats-on";
+import { HolidayStrip } from "@/components/holiday-strip";
 import { Arrow } from "@/components/icons";
 import { BOOKING_URL, BUSINESS, currentWhatsOnEvents } from "@/lib/config";
 
@@ -86,6 +87,7 @@ export default function WhatsOnPage() {
         title="A reason for every day in Avalon Beach."
         description="Explore the details, check the price and book each Elvina offer directly."
       />
+      <HolidayStrip />
       <WhatsOn eagerFirstPoster />
 
       <section className="cta-strip">

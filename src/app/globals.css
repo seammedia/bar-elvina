@@ -2064,3 +2064,11 @@ footer {
 @media (max-width: 640px) { .menu-cats-3 { grid-template-columns: 1fr; } }
 .set-menu .menu-cat-h .count { font-family: var(--display); font-style: normal; font-size: 20px; letter-spacing: 0.04em; color: var(--sundial); }
 .set-menu-min { font-family: var(--mono); font-style: italic; font-size: 13px; color: var(--sundial-deep); margin: 6px 0 0; }
+
+/* ===== Christmas & New Year hours strip (What's On, 9 Dec 2026) ===== */
+.holiday-strip { padding: 28px 0 8px; }
+.holiday-strip h2 { font-size: 1.4rem; margin: 0 0 4px; }
+.holiday-strip-note { margin: 0 0 14px; opacity: 0.8; }
+.holiday-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 28px; }
+.holiday-strip li { white-space: nowrap; display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.95rem; }
+.holiday-strip li.is-closed span:last-child { opacity: 0.6; }
