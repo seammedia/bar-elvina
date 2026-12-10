@@ -123,7 +123,7 @@ export type WhatsOnEvent = {
 };
 
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
-  // Lucas, WhatsApp 25 Nov 2026: one-off events and French Fridays on this page. Dated events first.
+  // Lucas, WhatsApp 25 Nov 2026: one-off events on this page. Dated events first.
   {
     slug: "nye-white-party",
     name: "New Year's Eve White Party",
@@ -168,29 +168,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     bookingUrl: BOOKING_URL, // SevenRooms offer xov8ekXe cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Wednesday"], start: "17:00" }],
   },
-  {
-    slug: "french-fridays",
-    name: "French Fridays",
-    image: "/images/whatson-french-fridays-2026-11.jpg",
-    alt: "French Fridays at Elvina in Avalon Beach, every Friday 12pm to 6pm",
-    description: "Veuve Clicquot NV $149 a bottle and Whispering Angel $99 a bottle.",
-    price: "From $99 a bottle",
-    when: "Every Friday, 12pm-6pm",
-    bookingUrl: BOOKING_URL,
-    schedules: [{ days: ["Friday"], start: "12:00", end: "18:00" }],
-  },
-  {
-    slug: "vino-vinyl-fridays",
-    name: "Vino Vinyl Fridays",
-    image: "/images/whatson-vinyl.jpg",
-    alt: "Vino Vinyl Fridays at Elvina in Avalon Beach",
-    description:
-      "Drinks, tunes and food upstairs, with music by Luke Tommy G, aka Luke Warm.",
-    price: "À la carte food and drinks",
-    when: "Every Friday from 5pm",
-    bookingUrl: BOOKING_URL, // SevenRooms offer x1kaQXh3 cancelled 2 Dec 2026 (Lucas)
-    schedules: [{ days: ["Friday"], start: "17:00" }],
-  },
+  // French Fridays and Vino Vinyl Fridays removed 10 Dec 2026 (Lucas, WhatsApp 5:00 pm).
 ];
 
 export const currentWhatsOnEvents = () =>
@@ -204,7 +182,7 @@ export const POPUP = {
   // Lucas, 4 Nov 2026: "revise the pop up ... do better with current offers". Leads with the one-off events,
   // then every current offer. Each feature block hides itself after its `until`.
   // 8 Dec: Rosé Magnum Long Lunch cancelled (Lucas, WhatsApp 9:07 am), so the pop-up leads with NYE.
-  id: "whats-on-nye-2026-12-08",
+  id: "whats-on-nye-2026-12-10",
   eyebrow: "",
   title: "What's on at Elvina",
   body: "",
@@ -223,11 +201,11 @@ export const POPUP = {
   // in the 4 Oct folder is a different photo).
   image: "/images/popup-drinks-2026-10.jpg" as string | null,
   imageAlt: "Spritzes and cocktails in the sun at Elvina",
-  // Day by day, like Lucas's October What's On flyer (16 Oct email). Thursday and Sunday music acts ended 7 Dec 2026; Sunday lunch stays.
+  // Day by day, like Lucas's October What's On flyer (16 Oct email). Thursday and Sunday music acts ended 7 Dec 2026; Sunday lunch stays. French and Vinyl Fridays ended 10 Dec 2026.
   days: [
     { day: "Wed", open: "From 3pm", items: ["Aperitivo 3-6pm", "Wagyu Wednesday, $33"] },
     { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm"] },
-    { day: "Fri", open: "From 12pm", items: ["French Fridays, 12-6pm", "Aperitivo 3-6pm", "Vino Vinyl Fridays from 5pm"] },
+    { day: "Fri", open: "From 12pm", items: ["Aperitivo 3-6pm"] },
     { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
     { day: "Sun", open: "From 12pm", items: ["Sunday lunch"] },
   ] as { day: string; open: string; items: string[] }[],
