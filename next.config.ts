@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
       { source: "/festive-trading-hours", destination: "/contact", permanent: true },
       { source: "/poker-night-competition", destination: "/whats-on", permanent: true },
       { source: "/tasting-australia-degustation", destination: "/menu", permanent: true },
-      { source: "/bottomless-lunch", destination: "/bottomless", permanent: true },
+      // Bottomless paused 2 Dec 2026 (Lucas: "remove the tab altogether and it will come back in daylight savings")
+      { source: "/bottomless", destination: "/whats-on", permanent: false },
+      { source: "/bottomless-lunch", destination: "/whats-on", permanent: false },
+      { source: "/menus/bottomless.pdf", destination: "/menu", permanent: false },
+      // Thursday jazz and Sunday music acts ended 7 Dec 2026
+      { source: "/live-jazz", destination: "/whats-on", permanent: true },
       // Old uploaded menu PDFs / posters (e.g. Elvina-Menu.pdf sitelink)
       { source: "/wp-content/:path*", destination: "/menu", permanent: true },
       // Canapé menu removed 30 Nov 2026 (Lucas): canapés are in the Functions Pack only

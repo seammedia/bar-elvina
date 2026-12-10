@@ -2057,3 +2057,27 @@ footer {
 /* Christmas and New Year hours under the regular hours (11 Nov 2026) */
 .hour-line.hour-line-heading { margin-top: 14px; font-weight: 600; }
 .visit-row .text .hour-line-heading ~ .hour-line span:first-child { min-width: 100px; }
+
+/* ===== Menu page as text (Dec 2026) ===== */
+.menu-jump { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin-bottom: clamp(36px, 5vw, 56px); }
+.menu-jump a { font-family: var(--display); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burnt-sienna); text-decoration: none; border-bottom: 1px solid var(--sundial); padding-bottom: 2px; }
+.menu-jump a:hover { color: var(--sundial); }
+.menu-block { margin-bottom: clamp(56px, 7vw, 96px); scroll-margin-top: 110px; }
+.menu-sub-h { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--burnt-sienna); margin: clamp(40px, 5vw, 64px) 0 20px; }
+.menu-cats-3 { grid-template-columns: repeat(3, 1fr); }
+.menu-cats-3 .menu-item { padding: 8px 0; }
+.set-menu-course { list-style: none; margin: 0; padding: 14px 0; border-bottom: 1px dashed var(--rule); }
+.set-menu-course li { font-family: var(--body); font-weight: 300; font-size: 17px; color: var(--burnt-sienna); padding: 3px 0; }
+.set-menu-dessert { font-family: var(--mono); font-style: italic; font-size: 13px; color: var(--muted); padding-top: 14px; margin: 0; }
+@media (max-width: 900px) { .menu-cats-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .menu-cats-3 { grid-template-columns: 1fr; } }
+.set-menu .menu-cat-h .count { font-family: var(--display); font-style: normal; font-size: 20px; letter-spacing: 0.04em; color: var(--sundial); }
+.set-menu-min { font-family: var(--mono); font-style: italic; font-size: 13px; color: var(--sundial-deep); margin: 6px 0 0; }
+
+/* ===== Christmas & New Year hours strip (What's On, 9 Dec 2026) ===== */
+.holiday-strip { padding: 28px 0 8px; }
+.holiday-strip h2 { font-size: 1.4rem; margin: 0 0 4px; }
+.holiday-strip-note { margin: 0 0 14px; opacity: 0.8; }
+.holiday-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 28px; }
+.holiday-strip li { white-space: nowrap; display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.95rem; }
+.holiday-strip li.is-closed span:last-child { opacity: 0.6; }

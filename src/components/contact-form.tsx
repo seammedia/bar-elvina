@@ -12,7 +12,7 @@ type Props = {
 };
 
 export function ContactForm({
-  subjects = ["Booking enquiry", "Function enquiry", "Bottomless", "Press", "General enquiry"],
+  subjects = ["Booking enquiry", "Function enquiry", "Press", "General enquiry"],
   defaultSubject = "Booking enquiry",
   eventFields = false,
 }: Props) {

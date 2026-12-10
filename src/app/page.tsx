@@ -4,7 +4,6 @@ import { About } from "@/components/about";
 import { Rooms } from "@/components/rooms";
 import { Signatures } from "@/components/signatures";
 import { WhatsOn } from "@/components/whats-on";
-import { Together } from "@/components/together";
 import { Visit } from "@/components/visit";
 import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
@@ -25,7 +24,6 @@ export default function Home() {
       <Rooms />
       <Signatures />
       <WhatsOn />
-      <Together />
       <Visit />
       <Footer />
     </>

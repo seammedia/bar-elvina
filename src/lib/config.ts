@@ -7,17 +7,17 @@ export const BOOKING_URL = "https://www.sevenrooms.com/reservations/barelvina";
 // Square gift voucher purchase page (supplied by Lucas, June 2026).
 export const GIFT_VOUCHER_URL = "https://app.squareup.com/gift/ML2RT53PZQJMW/order";
 
-// Final function pack supplied by Lucas on 2 October 2026.
+// Functions Pack Dec 2026 (19 pages) from Margie, WhatsApp 2 Dec 2026. Replaced the 2 Oct pack.
 export const FUNCTION_PACK_URL = "/elvina-function-pack.pdf";
 
 // Menu files embedded on the menu page (tabbed viewer).
 export const MENUS = [
   {
     "name": "Food Menu",
-    "desc": "Our full seasonal menu.",
+    "desc": "Our summer a la carte menu and set menus.",
     "file": "/menus/a-la-carte.pdf",
     "pages": [
-      "/menus/previews/2026-10-13/a-la-carte/page-1.jpg"
+      "/menus/previews/2026-12-02-v2/food-menu/page-1.jpg"
     ]
   },
   {
@@ -25,12 +25,12 @@ export const MENUS = [
     "desc": "Cocktails, wine, beer and non-alcoholic drinks.",
     "file": "/menus/drinks.pdf",
     "pages": [
-      "/menus/previews/2026-10-13/drinks/page-1.jpg",
-      "/menus/previews/2026-10-13/drinks/page-2.jpg",
-      "/menus/previews/2026-10-13/drinks/page-3.jpg",
-      "/menus/previews/2026-10-13/drinks/page-4.jpg",
-      "/menus/previews/2026-10-13/drinks/page-5.jpg",
-      "/menus/previews/2026-10-13/drinks/page-6.jpg"
+      "/menus/previews/2026-12-02/drinks/page-1.jpg",
+      "/menus/previews/2026-12-02/drinks/page-2.jpg",
+      "/menus/previews/2026-12-02/drinks/page-3.jpg",
+      "/menus/previews/2026-12-02/drinks/page-4.jpg",
+      "/menus/previews/2026-12-02/drinks/page-5.jpg",
+      "/menus/previews/2026-12-02/drinks/page-6.jpg"
     ]
   },
   {
@@ -38,7 +38,7 @@ export const MENUS = [
     "desc": "Our current wine list.",
     "file": "/menus/wine-list.pdf",
     "pages": [
-      "/menus/previews/2026-11-05/wine-list/page-1.jpg"
+      "/menus/previews/2026-12-02-v2/wine-list/page-1.jpg"
     ]
   },
   {
@@ -47,22 +47,6 @@ export const MENUS = [
     "file": "/menus/kids-menu.pdf",
     "pages": [
       "/menus/previews/2026-10-02/kids-menu/page-1.jpg"
-    ]
-  },
-  {
-    "name": "$69 Set Menu",
-    "desc": "Our sharing menu for a relaxed gathering.",
-    "file": "/menus/set-menu-gather.pdf",
-    "pages": [
-      "/menus/previews/2026-10-13/set-menu-gather/page-1.jpg"
-    ]
-  },
-  {
-    "name": "$89 Set Menu",
-    "desc": "The fuller Elvina sharing experience.",
-    "file": "/menus/set-menu-share.pdf",
-    "pages": [
-      "/menus/previews/2026-10-13/set-menu-share/page-1.jpg"
     ]
   }
 ];
@@ -141,25 +125,9 @@ export type WhatsOnEvent = {
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
   // Lucas, WhatsApp 25 Nov 2026: one-off events and French Fridays on this page. Dated events first.
   {
-    slug: "rose-magnum-long-lunch",
-    name: "Rosé Magnum Long Lunch",
-    image: "/images/whatson-rose-lunch-2026-12.jpg",
-    alt: "Rosé Magnum Long Lunch at Elvina in Avalon Beach, Sunday 13 December",
-    description:
-      "Provence rosé poured from magnums, featuring M de Minuty and Whispering Angel.",
-    price: "$149 per person",
-    priceValue: 149,
-    when: "Sunday 13 December, from 1pm",
-    bookingUrl: "https://www.sevenrooms.com/xcjTaubr",
-    startDate: "2026-12-13T13:00:00+11:00",
-    until: "2026-12-13T16:00:00+11:00",
-    // First published on the website (commit 474a2bd).
-    onSaleFrom: "2026-11-26T13:55:00+11:00",
-  },
-  {
     slug: "nye-white-party",
     name: "New Year's Eve White Party",
-    image: "/images/whatson-nye-white-party-2026.jpg",
+    image: "/images/whatson-nye-white-party-2026-12.jpg", // Margie's poster, page 1 only (2 Dec: "Just use the first one")
     alt: "New Year's Eve White Party at Elvina in Avalon Beach, Thursday 31 December",
     description:
       "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
@@ -188,18 +156,6 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     ],
   },
   {
-    slug: "bottomless",
-    name: "Bottomless Lunch & Dinner",
-    image: "/images/whatson-bottomless-pink.jpg",
-    alt: "Bottomless lunch and dinner at Elvina in Avalon Beach",
-    description:
-      "A signature banquet with two hours of free-flowing spritzes, beer, bubbles and house wine.",
-    price: "$99 per person",
-    priceValue: 99,
-    when: "Lunch and dinner sittings",
-    bookingUrl: "https://www.sevenrooms.com/xmpcVvXn",
-  },
-  {
     slug: "wagyu-wednesday",
     name: "Wagyu Wednesday",
     image: "/images/whatson-wagyu.jpg",
@@ -209,20 +165,8 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     price: "$33",
     priceValue: 33,
     when: "Every Wednesday from 5pm",
-    bookingUrl: "https://www.sevenrooms.com/xov8ekXe",
+    bookingUrl: BOOKING_URL, // SevenRooms offer xov8ekXe cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Wednesday"], start: "17:00" }],
-  },
-  {
-    slug: "live-jazz-night",
-    name: "Live Jazz Night",
-    image: "/images/whatson-jazz-2026-12-nonames.jpg",
-    alt: "Live Jazz Night at Elvina in Avalon Beach",
-    description:
-      "Live jazz upstairs every Thursday, plus food and drinks from the kitchen and bar.",
-    price: "À la carte food and drinks",
-    when: "Every Thursday from 6pm",
-    bookingUrl: "https://www.sevenrooms.com/xtWtUeWJ",
-    schedules: [{ days: ["Thursday"], start: "18:00" }],
   },
   {
     slug: "french-fridays",
@@ -244,22 +188,8 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
       "Drinks, tunes and food upstairs, with music by Luke Tommy G, aka Luke Warm.",
     price: "À la carte food and drinks",
     when: "Every Friday from 5pm",
-    bookingUrl: "https://www.sevenrooms.com/x1kaQXh3",
+    bookingUrl: BOOKING_URL, // SevenRooms offer x1kaQXh3 cancelled 2 Dec 2026 (Lucas)
     schedules: [{ days: ["Friday"], start: "17:00" }],
-  },
-  // Margie, 21 Oct 2026: Wine Club poster off the page; Sunday Sessions follows Vino Vinyl. The grid is two
-  // across: Wagyu (Wed) beside Live Jazz Night (Thu), then French Fridays beside Vino Vinyl, then Sunday.
-  {
-    slug: "sunday-sessions",
-    name: "Sunday Sessions",
-    image: "/images/whatson-sunday-sessions-2026-10.jpg",
-    alt: "Sunday Sessions, lunch and live music at Elvina in Avalon Beach",
-    description:
-      "Lunch and live music. Doors open at 12pm, with live music from 3pm.",
-    price: "À la carte food and drinks",
-    when: "Every Sunday from 12pm, live music from 3pm",
-    bookingUrl: "https://www.sevenrooms.com/xFxztivw",
-    schedules: [{ days: ["Sunday"], start: "12:00" }],
   },
 ];
 
@@ -273,20 +203,12 @@ export const POPUP = {
   enabled: true,
   // Lucas, 4 Nov 2026: "revise the pop up ... do better with current offers". Leads with the one-off events,
   // then every current offer. Each feature block hides itself after its `until`.
-  // 11 Nov: Rosé Magnum Long Lunch added (Lucas's email 12:12 pm, link xcjTaubr; SevenRooms books Sun 13 Dec).
-  id: "whats-on-rose-lunch-2026-11-11",
+  // 8 Dec: Rosé Magnum Long Lunch cancelled (Lucas, WhatsApp 9:07 am), so the pop-up leads with NYE.
+  id: "whats-on-nye-2026-12-08",
   eyebrow: "",
   title: "What's on at Elvina",
   body: "",
   features: [
-    {
-      label: "Sunday 13 December",
-      title: "Rosé Magnum Long Lunch",
-      text: "Provence rosé poured from magnums, featuring M de Minuty and Whispering Angel. From 1pm, $149 per person.",
-      href: "https://www.sevenrooms.com/xcjTaubr",
-      cta: "Book a Table",
-      until: "2026-12-13T16:00:00+11:00",
-    },
     {
       label: "New Year's Eve",
       title: "White Party",
@@ -301,24 +223,16 @@ export const POPUP = {
   // in the 4 Oct folder is a different photo).
   image: "/images/popup-drinks-2026-10.jpg" as string | null,
   imageAlt: "Spritzes and cocktails in the sun at Elvina",
-  // Day by day, like Lucas's October What's On flyer (16 Oct email). Jazz moves to 6pm from the week of 19 Oct.
+  // Day by day, like Lucas's October What's On flyer (16 Oct email). Thursday and Sunday music acts ended 7 Dec 2026; Sunday lunch stays.
   days: [
     { day: "Wed", open: "From 3pm", items: ["Aperitivo 3-6pm", "Wagyu Wednesday, $33"] },
-    { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm", "Live Jazz Night from 6pm"] },
+    { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm"] },
     { day: "Fri", open: "From 12pm", items: ["French Fridays, 12-6pm", "Aperitivo 3-6pm", "Vino Vinyl Fridays from 5pm"] },
     { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
-    { day: "Sun", open: "From 12pm", items: ["Sunday Sessions, live music from 3pm"] },
-    { day: "Daily", open: "", items: ["Bottomless, $99pp"] },
+    { day: "Sun", open: "From 12pm", items: ["Sunday lunch"] },
   ] as { day: string; open: string; items: string[] }[],
   delayMs: 1200,
   hideForDays: 7,
-};
-
-export const BOTTOMLESS = {
-  price: "$99",
-  duration: "2 hours",
-  minimum: "Smaller groups on request",
-  description: "A signature banquet with two hours of spritzes, beer, bubbles and house wines.",
 };
 
 // Five distinct spaces - functions are a key revenue priority.

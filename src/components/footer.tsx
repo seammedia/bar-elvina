@@ -32,7 +32,6 @@ export function Footer() {
               <li><a href="/menu">Menu</a></li>
               <li><a href="/functions">Events &amp; Weddings</a></li>
               <li><a href="/whats-on">What&apos;s On</a></li>
-              <li><a href="/bottomless">Bottomless</a></li>
               <li><a href="/about">Our Story</a></li>
               <li><a href="/contact">Visit</a></li>
               <li>
