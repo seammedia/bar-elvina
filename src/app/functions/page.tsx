@@ -91,7 +91,7 @@ export default function FunctionsPage() {
           </div>
           <div className="rooms-grid">
             {ROOMS.map((room) => (
-              <div key={room.name} className="room-card">
+              <a key={room.slug} href={`/functions/${room.slug}`} className="room-card" style={{ display: "block", textDecoration: "none", color: "inherit" }}>
                 <div className="room-photo">
                   {room.image ? (
                     <Image src={room.image} alt={room.name} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 400px" />
@@ -108,7 +108,7 @@ export default function FunctionsPage() {
                   </div>
                   <p>{room.desc}</p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
