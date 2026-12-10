@@ -7,19 +7,23 @@ import { usePathname } from "next/navigation";
 import { BOOKING_URL, POPUP } from "@/lib/config";
 import { trackPopup } from "@/lib/tracking";
 
-// Site-wide pop-up, like the Merci Group "Dunes" page Lucas pointed to: opens shortly after the page loads,
-// closes with the Close button, Escape or a click outside, and stays hidden for POPUP.hideForDays once closed.
+// Site-wide visual pop-up: opens shortly after arrival, closes via the Close button, Escape, backdrop tap
+// or sticky mobile close bar, and stays hidden for POPUP.hideForDays once closed. Hidden on /thanks and
+// /functions pages so event enquirers aren't interrupted.
 const STORAGE_KEY = `elvina_popup:${POPUP.id}`;
-const HIDDEN_ON = ["/thanks"];
+
+function isHiddenPath(pathname: string) {
+  return pathname === "/thanks" || pathname === "/functions" || pathname.startsWith("/functions/");
+}
 
 export function SitePopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<Element | null>(null);
 
   useEffect(() => {
-    if (!POPUP.enabled || HIDDEN_ON.includes(pathname)) return;
+    if (!POPUP.enabled || isHiddenPath(pathname)) return;
     try {
       const closedAt = Number(localStorage.getItem(STORAGE_KEY) || 0);
       if (closedAt && Date.now() - closedAt < POPUP.hideForDays * 86400000) return;
@@ -34,7 +38,7 @@ export function SitePopup() {
 
   useEffect(() => {
     if (!open) return;
-    closeRef.current?.focus();
+    dialogRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -58,14 +62,21 @@ export function SitePopup() {
 
   if (!open) return null;
 
-  // The close button sits on the dialog, outside the scrolling panel, so it never scrolls away on a phone
-  // (Lucas, 18 Nov 2026: "the pop up is hard to close on mobile"). onClick, not onMouseDown, because iOS
-  // doesn't send mouse events to a plain div unless it is clickable (cursor: pointer in the CSS).
+  const now = Date.now();
+  const activeFeature = POPUP.features.find((f) => now < new Date(f.until).getTime());
+  const showNote = Boolean(POPUP.note && (!POPUP.noteUntil || now < new Date(POPUP.noteUntil).getTime()));
+
   return (
     <div className="site-popup" onClick={(e) => e.target === e.currentTarget && dismiss("popup_close")}>
-      <div className="site-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="site-popup-title">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className={`site-popup-dialog${activeFeature ? " has-feature" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="site-popup-title"
+      >
         <button
-          ref={closeRef}
           type="button"
           className="site-popup-close"
           aria-label="Close"
@@ -73,75 +84,102 @@ export function SitePopup() {
         >
           <span aria-hidden="true">&times;</span>
         </button>
-        <div className={`site-popup-panel${POPUP.image ? " has-image" : ""}`}>
-        {POPUP.image && (
-          <Image
-            className="site-popup-image"
-            src={POPUP.image}
-            alt={POPUP.imageAlt}
-            width={2000}
-            height={1333}
-            sizes="(max-width: 600px) 100vw, 440px"
-          />
-        )}
-        <div className="site-popup-body">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="site-popup-mermaid" src="/logos/elvina-mermaid-white.svg" alt="" aria-hidden="true" />
-          {POPUP.eyebrow && <span className="site-popup-eyebrow">{POPUP.eyebrow}</span>}
-          {POPUP.features
-            .filter((f) => Date.now() < new Date(f.until).getTime())
-            .map((f) => (
-              <div className="site-popup-feature" key={f.title}>
-                <span className="site-popup-feature-label">{f.label}</span>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
+
+        <div className={`site-popup-panel${activeFeature ? " has-feature" : ""}`}>
+          {activeFeature && (
+            <div className="site-popup-hero">
+              <a
+                href={activeFeature.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-popup-hero-poster"
+                onClick={() => dismiss("popup_book")}
+                aria-label={`${activeFeature.title} - ${activeFeature.cta}`}
+              >
+                <Image
+                  src={activeFeature.image}
+                  alt={activeFeature.imageAlt}
+                  width={1080}
+                  height={1350}
+                  sizes="(max-width: 720px) 136px, 380px"
+                  priority
+                />
+              </a>
+              <div className="site-popup-hero-copy">
+                <span className="site-popup-feature-label">{activeFeature.label}</span>
+                <h3>{activeFeature.title}</h3>
+                <p>{activeFeature.text}</p>
                 <a
-                  href={f.href}
+                  href={activeFeature.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn site-popup-book"
+                  className="btn btn-tan site-popup-hero-cta"
                   onClick={() => dismiss("popup_book")}
                 >
-                  {f.cta}
+                  {activeFeature.cta}
                 </a>
               </div>
-            ))}
-          <h2 id="site-popup-title">{POPUP.title}</h2>
-          {POPUP.body && <p>{POPUP.body}</p>}
-          {POPUP.days.length > 0 && (
-            <ul className="site-popup-days" aria-label="What's on this week">
-              {POPUP.days.map((d) => (
-                <li key={d.day}>
-                  <span className="site-popup-day">{d.day}</span>
-                  <span className="site-popup-items">
-                    {d.items.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
-                  </span>
-                  <em>{d.open}</em>
-                </li>
-              ))}
-            </ul>
+            </div>
           )}
-          <div className="site-popup-actions">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn site-popup-book"
-              onClick={() => dismiss("popup_book")}
-            >
-              Book a Table
-            </a>
-            <Link href="/whats-on" className="btn btn-outline-light" onClick={() => dismiss("popup_whats_on")}>
-              What&apos;s On
-            </Link>
+
+          <div className="site-popup-main">
+            <div className="site-popup-head">
+              {POPUP.eyebrow && <span className="site-popup-eyebrow">{POPUP.eyebrow}</span>}
+              <h2 id="site-popup-title">{POPUP.title}</h2>
+            </div>
+
+            <div className="site-popup-cards">
+              {POPUP.cards.map((card) => (
+                <a
+                  key={card.title}
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="site-popup-card"
+                  onClick={() => dismiss("popup_book")}
+                >
+                  <div
+                    className={`site-popup-card-media${card.fit === "contain" ? " is-contain" : ""}`}
+                    style={card.bg ? { background: card.bg } : undefined}
+                  >
+                    <Image
+                      src={card.image}
+                      alt={card.imageAlt}
+                      width={600}
+                      height={840}
+                      sizes="(max-width: 720px) 32vw, 180px"
+                    />
+                  </div>
+                  <div className="site-popup-card-body">
+                    <strong>{card.title}</strong>
+                    <em>{card.when}</em>
+                    <span>{card.detail}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            {showNote && <p className="site-popup-note">{POPUP.note}</p>}
+
+            <div className="site-popup-actions">
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn site-popup-book"
+                onClick={() => dismiss("popup_book")}
+              >
+                Book a Table
+              </a>
+              <Link href="/whats-on" className="btn site-popup-secondary" onClick={() => dismiss("popup_whats_on")}>
+                What&apos;s On
+              </Link>
+            </div>
+
+            <button type="button" className="site-popup-dismiss" onClick={() => dismiss("popup_close")}>
+              No thanks, close
+            </button>
           </div>
-          {/* Second way out at the bottom, where a thumb reaches on a phone (Lucas, 18 Nov: the X sits too high). */}
-          <button type="button" className="site-popup-dismiss" onClick={() => dismiss("popup_close")}>
-            No thanks, close
-          </button>
-        </div>
         </div>
       </div>
     </div>

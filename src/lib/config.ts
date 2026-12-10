@@ -174,41 +174,82 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
 export const currentWhatsOnEvents = () =>
   WHATS_ON_EVENTS.filter((e) => !e.until || Date.now() < new Date(e.until).getTime());
 
-// Site-wide pop-up (Lucas, 16 Oct 2026: "trigger a pop up ... about new lunches hours, Fri/Sat/Sun 12pm.
-// Potentially a what's on pop up"). Change `id` whenever the message changes so returning visitors see it
-// again; set `enabled: false` to switch it off. Add `image` (a /public path) once Lucas's new photos arrive.
+export type PopupFeature = {
+  label: string;
+  title: string;
+  text: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  cta: string;
+  until: string;
+};
+
+export type PopupCard = {
+  title: string;
+  when: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  fit?: "contain" | "cover";
+  bg?: string;
+};
+
+// Site-wide pop-up (Lucas, 16 Oct 2026; redesigned 11 Dec 2026 after Lucas asked for images on the pop-up
+// because the phone view hid the image and felt "too texty and bland"). Change `id` whenever the message
+// changes so returning visitors see it again; set `enabled: false` to switch it off.
 export const POPUP = {
   enabled: true,
-  // Lucas, 4 Nov 2026: "revise the pop up ... do better with current offers". Leads with the one-off events,
-  // then every current offer. Each feature block hides itself after its `until`.
-  // 8 Dec: Rosé Magnum Long Lunch cancelled (Lucas, WhatsApp 9:07 am), so the pop-up leads with NYE.
-  id: "whats-on-nye-2026-12-10",
-  eyebrow: "",
-  title: "What's on at Elvina",
-  body: "",
+  id: "whats-on-visual-cards-2026-12-11",
+  eyebrow: "What's On",
+  title: "This week in Avalon",
+  note: "Open Christmas Day & holiday Tuesdays (22 & 29 Dec) ~ closed Christmas Eve.",
+  noteUntil: "2027-01-01T02:00:00+11:00",
   features: [
     {
-      label: "New Year's Eve",
-      title: "White Party",
-      text: "Thursday 31 December from 6pm. White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight. $20 online, $25 on the door.",
+      label: "Thu 31 Dec ~ from 6pm",
+      title: "NYE White Party",
+      text: "$20 online incl. Margarita on arrival, midnight sparkling tower & surprise DJ guest.",
+      image: "/images/whatson-nye-white-party-2026-12.jpg",
+      imageAlt: "New Year's Eve White Party poster at Bar Elvina",
       href: "https://www.sevenrooms.com/xjgGhFsa",
-      cta: "Get Tickets",
+      cta: "Get NYE Tickets",
       until: "2027-01-01T02:00:00+11:00",
     },
-  ] as { label: string; title: string; text: string; href: string; cta: string; until: string }[],
-  // Lucas, 21 Oct: the terrace shot doubled up with the homepage hero behind it, and the 5 Aug shoot's food is
-  // the old menu. Lucas then sent this drinks shot on WhatsApp (SEZ00584.jpg; the Drive file with the same name
-  // in the 4 Oct folder is a different photo).
-  image: "/images/popup-drinks-2026-10.jpg" as string | null,
-  imageAlt: "Spritzes and cocktails in the sun at Elvina",
-  // Day by day, like Lucas's October What's On flyer (16 Oct email). Thursday and Sunday music acts ended 7 Dec 2026; Sunday lunch stays. French and Vinyl Fridays ended 10 Dec 2026.
-  days: [
-    { day: "Wed", open: "From 3pm", items: ["Aperitivo 3-6pm", "Wagyu Wednesday, $33"] },
-    { day: "Thu", open: "From 3pm", items: ["Aperitivo 3-6pm"] },
-    { day: "Fri", open: "From 12pm", items: ["Aperitivo 3-6pm"] },
-    { day: "Sat", open: "From 12pm", items: ["Long lunches"] },
-    { day: "Sun", open: "From 12pm", items: ["Sunday lunch"] },
-  ] as { day: string; open: string; items: string[] }[],
+  ] as PopupFeature[],
+  cards: [
+    {
+      title: "Aperitivo Time",
+      when: "Wed-Fri ~ 3-6pm",
+      detail: "$4.50 oysters ~ $15 spritz",
+      image: "/images/whatson-aperitivo-2026-11.jpg",
+      imageAlt: "Aperitivo Time poster at Bar Elvina",
+      href: BOOKING_URL,
+      fit: "contain",
+      bg: "#F2EDE2",
+    },
+    {
+      title: "Wagyu Wednesday",
+      when: "Wed ~ from 5pm",
+      detail: "250g Tajima rump ~ $33",
+      image: "/images/whatson-wagyu.jpg",
+      imageAlt: "Wagyu Wednesday $33 poster at Bar Elvina",
+      href: BOOKING_URL,
+      fit: "contain",
+      bg: "#ECA73B",
+    },
+    {
+      title: "Weekend Lunch",
+      when: "Fri-Sun ~ from 12pm",
+      detail: "Share plates & set menus",
+      image: "/images/popup-weekend-lunch-2026-12.jpg",
+      imageAlt: "Shared lunch plates on the table at Bar Elvina",
+      href: BOOKING_URL,
+      fit: "cover",
+      bg: "#F4ECD5",
+    },
+  ] as PopupCard[],
   delayMs: 1200,
   hideForDays: 7,
 };
