@@ -10,7 +10,7 @@ import { BOOKING_URL, BUSINESS, currentWhatsOnEvents } from "@/lib/config";
 export const metadata: Metadata = {
   title: "What's On in Avalon Beach | Elvina",
   description:
-    "Book Aperitivo Time, $33 Wagyu Wednesday, French Fridays and Vino Vinyl Fridays at Elvina in Avalon Beach.",
+    "Book Aperitivo Time and $33 Wagyu Wednesday at Elvina in Avalon Beach.",
   alternates: { canonical: "/whats-on" },
 };
 

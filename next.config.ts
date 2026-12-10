@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       { source: "/live-jazz", destination: "/whats-on", permanent: true },
       // Old uploaded menu PDFs / posters (e.g. Elvina-Menu.pdf sitelink)
       { source: "/wp-content/:path*", destination: "/menu", permanent: true },
+      // French Fridays and Vino Vinyl Fridays ended 10 Dec 2026 (Lucas): old poster images go to What's On
+      { source: "/images/whatson-french-fridays-2026-11.jpg", destination: "/whats-on", permanent: false },
+      { source: "/images/whatson-vinyl.jpg", destination: "/whats-on", permanent: false },
       // Canapé menu removed 30 Nov 2026 (Lucas): canapés are in the Functions Pack only
       { source: "/menus/canapes.pdf", destination: "/functions", permanent: false },
     ];
