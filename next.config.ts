@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
     // Old WordPress site URLs (pre July 2026) still in Google's index -
     // send each to its closest new page so stale search results land well.
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www[.]elvina[.]com[.]au" }],
+        destination: "https://elvina.com.au/:path*",
+        permanent: true,
+      },
       { source: "/happenings", destination: "/whats-on", permanent: true },
       { source: "/parties-groups", destination: "/functions", permanent: true },
       { source: "/catering", destination: "/functions", permanent: true },
