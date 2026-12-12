@@ -307,7 +307,7 @@ export const ROOMS: Room[] = [
     name: "Garden Terrace",
     capacity: "Seats 20 · Stands 40",
     seated: 20, standing: 40,
-    desc: "An open-air garden out back. Long lunches and golden hour.",
+    desc: "An open-air garden out back. Lunch in the sun and drinks at golden hour.",
     image: "/images/room-garden.jpg",
     gallery: ["/images/spaces/garden-long-table.jpg"],
     intro: "Open-air, with natural light and sea air, and a private bar with its own drinks service. Made for aperitivo, cocktail parties and golden hour.",

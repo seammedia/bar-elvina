@@ -45,3 +45,11 @@ export function trackContactClick(kind: "phone" | "email") {
 export function trackPopup(action: "popup_view" | "popup_close" | "popup_book" | "popup_whats_on", id: string) {
   gtag()?.("event", action, { popup_id: id });
 }
+
+// Diagnostic GA4 events only. No form values or Google Ads conversions.
+export function trackFunctionAction(
+  action: "functions_form_start" | "function_pack_download" | "functions_enquire_click",
+  placement?: string,
+) {
+  gtag()?.("event", action, { send_to: GA4_ID, page_path: window.location.pathname, ...(placement && { placement }) });
+}

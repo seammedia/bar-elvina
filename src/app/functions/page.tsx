@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/contact-form";
 import { IconMail, IconPhone, Arrow } from "@/components/icons";
-import { ROOMS, BUSINESS, FUNCTION_PACK_URL } from "@/lib/config";
+import { ROOMS, BUSINESS, EXCLUSIVE_HIRE, FUNCTION_PACK_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Avalon Wedding Venue & Private Dining | Elvina",
   description:
-    "Plan weddings, private dining, corporate events and long lunches at Elvina in Avalon Beach on Sydney's Northern Beaches. Explore five distinct spaces and enquire online.",
+    "Plan weddings, private dining, corporate events and group lunches at Elvina in Avalon Beach on Sydney's Northern Beaches. Explore five distinct spaces and enquire online.",
   alternates: { canonical: "/functions" },
 };
 
@@ -24,11 +24,18 @@ export default function FunctionsPage() {
   return (
     <>
       <Nav />
-      <PageHeader
-        eyebrow="Events & Weddings"
-        title="Weddings & private events in Avalon Beach."
-        description="From weddings and private celebrations to corporate events and long lunches, Elvina has a space to match the occasion. Five distinct areas, all yours."
-      />
+      <section className="event-hero">
+        <div className="event-copy">
+          <span className="eyebrow">Avalon Beach</span>
+          <h1>Weddings &amp;<br />private events</h1>
+          <p>Gather in a private dining room or on the terrace. For larger events, hire the whole venue for up to {EXCLUSIVE_HIRE.seated} seated guests or {EXCLUSIVE_HIRE.standing} standing.</p>
+          <a className="btn btn-dark" href="#enquire" data-enquiry="hero">Enquire about your event <Arrow /></a>
+          <a href={FUNCTION_PACK_URL} download="Elvina-Function-Pack.pdf" className="pack-link">Download the function pack (PDF)</a>
+        </div>
+        <div className="event-photo">
+          <Image src="/images/venue-terrace.jpg" alt="The dining terrace at Elvina in Avalon Beach" fill sizes="(max-width: 800px) 100vw, 50vw" preload />
+        </div>
+      </section>
 
       <section className="section-pad-sm">
         <div className="container">
@@ -44,17 +51,10 @@ export default function FunctionsPage() {
                 Made for the occasion.
               </h2>
               <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--burnt-sienna)", margin: "0 0 24px" }}>
-                Whatever you&apos;re marking, we&apos;ll tailor food, drinks and styling
-                to suit. Download our function pack for spaces, capacities and
-                sample menus, then get in touch to plan your event.
+                Tell us how many people you’re bringing and what you’d like to celebrate.
+                We’ll help you choose a space, a menu and drinks for the occasion.
               </p>
-              <a
-                href={FUNCTION_PACK_URL}
-                download="Elvina-Function-Pack.pdf"
-                className="btn btn-tan btn-lg"
-              >
-                Download Function Pack <Arrow />
-              </a>
+              <Link href="/functions/exclusive-hire" className="pack-link">Explore exclusive venue hire <Arrow /></Link>
             </div>
             <div className="occasions">
               {occasions.map((o) => (
@@ -114,7 +114,7 @@ export default function FunctionsPage() {
         </div>
       </section>
 
-      <section>
+      <section className="event-enquiry">
         <div className="container">
           <div className="contact-grid">
             <div className="contact-info" style={{ justifyContent: "flex-start" }}>
@@ -122,8 +122,7 @@ export default function FunctionsPage() {
                 <span className="eyebrow" style={{ display: "block", marginBottom: 14 }}>Enquire</span>
                 <h3 style={{ marginBottom: 16 }}>Tell us about your event.</h3>
                 <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--burnt-sienna)", marginBottom: 24 }}>
-                  Send through the date, headcount, and what you have in mind.
-                  We&apos;ll come back fast with options.
+                  An estimate of guest numbers is fine. We can work out the date and details together.
                 </p>
                 <div className="visit-rows" style={{ marginBottom: 0 }}>
                   <div className="visit-row">
@@ -137,7 +136,7 @@ export default function FunctionsPage() {
                 </div>
               </div>
             </div>
-            <ContactForm subjects={["Wedding enquiry", "Private celebration", "Corporate event", "Large group booking", "General enquiry"]} defaultSubject="Wedding enquiry" eventFields />
+            <ContactForm subjects={["Wedding enquiry", "Private celebration", "Corporate event", "Large group booking", "General enquiry"]} defaultSubject="General enquiry" eventFields />
           </div>
         </div>
       </section>
@@ -149,7 +148,7 @@ export default function FunctionsPage() {
             Whatever the occasion, we&apos;ll find the right corner of Elvina for it.
           </p>
           <div className="cta-strip-actions">
-            <a href={`mailto:${BUSINESS.email}`} className="btn btn-tan">Enquire Now <Arrow /></a>
+            <a href="#enquire" data-enquiry="footer" className="btn btn-tan">Enquire Now <Arrow /></a>
             <a href="/menu" className="btn btn-outline-light">View Menu</a>
           </div>
         </div>
