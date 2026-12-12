@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -80,7 +81,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
                 {space.notes.map((n) => <li key={n}>{n}</li>)}
               </ul>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <a href="#enquire" className="btn btn-tan btn-lg">Enquire about this space <Arrow /></a>
+                <a href="#enquire" data-enquiry="space" className="btn btn-tan btn-lg">Enquire about this space <Arrow /></a>
                 {space.bookTable && <a href={BOOKING_URL} className="btn btn-outline btn-lg">Book a table</a>}
               </div>
             </div>
@@ -93,7 +94,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
-      <section id="enquire">
+      <section className="event-enquiry">
         <div className="container">
           <div className="contact-grid">
             <div className="contact-info" style={{ justifyContent: "flex-start" }}>
@@ -101,8 +102,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
                 <span className="eyebrow" style={{ display: "block", marginBottom: 14 }}>Enquire</span>
                 <h3 style={{ marginBottom: 16 }}>Tell us about your event.</h3>
                 <p style={{ ...body, fontSize: 15, marginBottom: 24 }}>
-                  Send through the date, headcount and what you have in mind for the {space.name}.
-                  We&apos;ll come back fast with options.
+                  Let us know roughly how many guests you expect for {space.name}. The date can come later.
                 </p>
                 <div className="visit-rows" style={{ marginBottom: 0 }}>
                   <div className="visit-row">
@@ -119,6 +119,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
             <ContactForm
               subjects={[`${space.name} enquiry`, "Wedding enquiry", "Private celebration", "Corporate event", "General enquiry"]}
               defaultSubject={`${space.name} enquiry`}
+              space={space.name}
               eventFields
             />
           </div>
@@ -132,7 +133,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
             {others.map((o) => (
               <a key={o.slug} href={`/functions/${o.slug}`} className="btn btn-outline">{o.name}</a>
             ))}
-            <a href="/functions" className="btn btn-outline">All functions</a>
+            <Link href="/functions" className="btn btn-outline">All functions</Link>
           </div>
         </div>
       </section>

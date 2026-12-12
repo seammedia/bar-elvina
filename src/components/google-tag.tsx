@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { ADS_ID, GA4_ID, trackBookClick, trackContactClick } from "@/lib/tracking";
+import { FUNCTION_PACK_URL } from "@/lib/config";
+import { trackFunctionAction, ADS_ID, GA4_ID, trackBookClick, trackContactClick } from "@/lib/tracking";
 import { captureLandingParams, decorateAllBookingLinks, decorateBookingLink } from "@/lib/booking-params";
 
 // Loads the Google tag (Google Ads + GA4) on every page and records clicks on any SevenRooms
@@ -29,6 +30,8 @@ export function GoogleTag() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       const href = a?.getAttribute("href") || "";
+      if (href === FUNCTION_PACK_URL) trackFunctionAction("function_pack_download");
+      if (a?.dataset.enquiry) trackFunctionAction("functions_enquire_click", a.dataset.enquiry);
       if (href.includes("sevenrooms.com")) decorateBookingLink(a);
       if (href.includes("sevenrooms.com")) trackBookClick(window.location.pathname);
       else if (href.startsWith("tel:")) trackContactClick("phone");
