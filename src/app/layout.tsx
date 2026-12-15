@@ -3,14 +3,14 @@ import { MobileActions } from "@/components/mobile-actions";
 import { GoogleTag } from "@/components/google-tag";
 import { MetaPixel } from "@/components/meta-pixel";
 import { SitePopup } from "@/components/site-popup";
-import { BUSINESS } from "@/lib/config";
+import { BOOKING_URL, BUSINESS } from "@/lib/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elvina.com.au"),
-  title: "Elvina | Avalon Beach Restaurant & Bar",
+  title: "Restaurant and Bar in Avalon Beach | Elvina",
   description:
-    "A coastal Mediterranean restaurant and bar in Avalon Beach on Sydney's Northern Beaches. Book dining, long lunches, weddings and private events.",
+    "Elvina is a coastal Mediterranean restaurant and bar in Avalon Beach on Sydney's Northern Beaches. Book lunch, dinner, drinks or a private event.",
   keywords: [
     "restaurant Avalon Beach",
     "Avalon Beach restaurant",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     "private dining Northern Beaches",
   ],
   openGraph: {
-    title: "Elvina | Avalon Beach Restaurant & Bar",
+    title: "Restaurant and Bar in Avalon Beach | Elvina",
     description:
-      "Coastal Mediterranean dining, wine, long lunches and private events in Avalon Beach.",
+      "Coastal Mediterranean restaurant and bar in Avalon Beach. Lunch, dinner, drinks and private events.",
     url: "https://elvina.com.au",
     siteName: "Elvina",
     locale: "en_AU",
@@ -42,9 +42,13 @@ export default function RootLayout({
 }>) {
   const restaurantJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "BarOrPub"],
     name: BUSINESS.name,
+    alternateName: "Bar Elvina",
     url: "https://elvina.com.au",
+    image: "https://elvina.com.au/images/hero-terrace.jpg",
+    hasMenu: "https://elvina.com.au/menu",
+    acceptsReservations: BOOKING_URL,
     telephone: BUSINESS.phoneTel,
     email: BUSINESS.email,
     servesCuisine: "Coastal Mediterranean",

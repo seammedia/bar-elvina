@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
-import { BOOKING_URL, GIFT_VOUCHER_URL } from "@/lib/config";
+import { BOOKING_URL, EXCLUSIVE_HIRE, GIFT_VOUCHER_URL, ROOMS } from "@/lib/config";
 
 const LINKS = [
   { href: "/menu", label: "Menu" },
@@ -10,6 +10,12 @@ const LINKS = [
   { href: "/whats-on", label: "What's On" },
   { href: "/about", label: "Our Story" },
 ];
+
+// Each space has its own page, linked by name from every page (Lucas, 16 Dec 2026).
+const SPACES = [...ROOMS, EXCLUSIVE_HIRE].map((space) => ({
+  href: `/functions/${space.slug}`,
+  label: space.name,
+}));
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -24,7 +30,16 @@ export function Nav() {
         <nav className="nav-links">
           <a href="/menu">Menu</a>
           <span className="nav-sep">/</span>
-          <a href="/functions">Events &amp; Weddings</a>
+          <div className="nav-item">
+            <a href="/functions">Events &amp; Weddings</a>
+            <ul className="nav-sub" aria-label="Our spaces">
+              {SPACES.map((space) => (
+                <li key={space.href}>
+                  <a href={space.href}>{space.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
           <span className="nav-sep">/</span>
           <a href="/whats-on">What&apos;s On</a>
           <span className="nav-sep">/</span>
@@ -64,9 +79,20 @@ export function Nav() {
 
       <div className={`nav-mobile${open ? " is-open" : ""}`}>
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-            {l.label}
-          </a>
+          <Fragment key={l.href}>
+            <a href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
+            {l.href === "/functions" && (
+              <div className="nav-mobile-sub">
+                {SPACES.map((space) => (
+                  <a key={space.href} href={space.href} onClick={() => setOpen(false)}>
+                    {space.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </Fragment>
         ))}
         <a
           href={GIFT_VOUCHER_URL}
