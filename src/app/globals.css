@@ -201,29 +201,43 @@ a { color: inherit; text-decoration: none; }
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--sundial); }
-.nav-item { position: relative; }
-.nav-item > a { display: block; padding: 14px 0; }
-.nav-sub {
-  position: absolute;
-  top: 100%;
-  left: -24px;
-  margin: 0;
-  padding: 10px 0;
-  list-style: none;
+.nav-spaces {
+  display: flex;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 48px);
+  padding: 0 12px;
   background: var(--off-white);
-  border: 1px solid var(--rule);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.15s ease, visibility 0.15s;
+  border-bottom: 1px solid var(--rule);
 }
-.nav-item:hover .nav-sub,
-.nav-item:focus-within .nav-sub { visibility: visible; opacity: 1; }
-.nav-sub a {
-  display: block;
-  padding: 11px 24px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  white-space: nowrap;
+.nav-spaces a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--burnt-sienna);
+  font: 500 12px/1.3 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.nav-spaces a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--sundial);
+}
+@media (max-width: 980px) {
+  .nav-spaces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px;
+  }
+  .nav-spaces a { padding: 3px; letter-spacing: 0.06em; }
+  .nav-spaces a:nth-child(n+4) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 359px) {
+  .nav-spaces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-spaces a:nth-child(3) { border-top: 1px solid var(--rule); }
 }
 .nav-sep {
   color: var(--sundial);
@@ -285,19 +299,6 @@ a { color: inherit; text-decoration: none; }
   font-weight: 500;
   padding: 16px 0;
   border-bottom: 1px solid var(--rule);
-}
-.nav-mobile-sub {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 16px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.nav-mobile-sub a {
-  padding: 11px 0;
-  border-bottom: 0;
-  font-size: 11px;
-  letter-spacing: 0.12em;
 }
 .nav-mobile .nav-mobile-gift { color: var(--sundial); }
 .nav-mobile .nav-mobile-cta {
