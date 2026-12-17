@@ -12,7 +12,7 @@ import { ROOMS, EXCLUSIVE_HIRE, BUSINESS, BOOKING_URL } from "@/lib/config";
 // One page per space (Lucas, 2 Dec 2026: "EACH space as its own page"), plus whole-venue hire.
 type Space = {
   slug: string; name: string; seated: number; standing: number; image: string; gallery: string[];
-  intro: string; bestFor: string[]; notes: string[]; bookTable: boolean;
+  intro: string; bestFor: string[]; notes: string[]; bookTable: boolean; plan?: string;
 };
 
 const SPACES: Space[] = [
@@ -59,15 +59,27 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
 
       <section className="section-pad-sm">
         <div className="container">
-          <div className="rooms-grid">
-            {photos.map((src) => (
-              <div key={src} className="room-card">
-                <div className="room-photo">
-                  <Image src={src} alt={`${space.name} at Elvina, Avalon Beach`} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 400px" />
-                </div>
+          {space.plan ? (
+            // Wide banner plus the function pack floor plan with this room highlighted (Lucas, 17 Dec 2026).
+            <div className="space-banner">
+              <div className="space-banner-photo">
+                <Image src={space.image} alt={`${space.name} at Elvina, Avalon Beach`} fill sizes="(max-width: 980px) 100vw, 900px" />
               </div>
-            ))}
-          </div>
+              <figure className="space-banner-plan">
+                <Image src={space.plan} alt={`Elvina floor plan with the ${space.name} highlighted`} width={1184} height={2022} sizes="(max-width: 980px) 100vw, 320px" />
+              </figure>
+            </div>
+          ) : (
+            <div className="rooms-grid">
+              {photos.map((src) => (
+                <div key={src} className="room-card">
+                  <div className="room-photo">
+                    <Image src={src} alt={`${space.name} at Elvina, Avalon Beach`} fill sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 400px" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

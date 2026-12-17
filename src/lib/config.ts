@@ -260,7 +260,7 @@ export const POPUP = {
 // Numbers from Lucas, 27 Nov: seated / standing. bookTable = guests can also book it as a table via SevenRooms.
 export type Room = {
   slug: string; name: string; capacity: string; seated: number; standing: number;
-  desc: string; image: string; gallery: string[]; intro: string; bestFor: string[]; notes: string[]; bookTable: boolean;
+  desc: string; image: string; gallery: string[]; intro: string; bestFor: string[]; notes: string[]; bookTable: boolean; plan?: string;
 };
 export const ROOMS: Room[] = [
   {
@@ -296,7 +296,8 @@ export const ROOMS: Room[] = [
     seated: 25, standing: 30,
     desc: "A private room at the back, yours for the evening.",
     image: "/images/room-function.jpg",
-    gallery: ["/images/spaces/private-dining-long-table.jpg"],
+    gallery: [],
+    plan: "/images/spaces/plan-private-dining-room.jpg",
     intro: "Elegant and secluded, for birthdays, family celebrations, corporate dinners and lunches. It opens onto the Garden Terrace and its private bar.",
     bestFor: ["Intimate private celebrations", "Corporate dinners", "Family milestones"],
     notes: ["Pair it with the Garden Terrace: 45 seated or 70 standing, with your own bar"],
