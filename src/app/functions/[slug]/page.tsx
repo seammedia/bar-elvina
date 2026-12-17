@@ -63,7 +63,7 @@ export default async function SpacePage({ params }: { params: Promise<{ slug: st
             // Wide banner plus the function pack floor plan with this room highlighted (Lucas, 17 Dec 2026).
             <div className="space-banner">
               <div className="space-banner-photo">
-                <Image src={space.image} alt={`${space.name} at Elvina, Avalon Beach`} fill sizes="(max-width: 980px) 100vw, 900px" />
+                <Image src={space.image} alt={`${space.name} at Elvina, Avalon Beach`} fill priority sizes="(max-width: 980px) 100vw, 900px" />
               </div>
               <figure className="space-banner-plan">
                 <Image src={space.plan} alt={`Elvina floor plan with the ${space.name} highlighted`} width={1184} height={2022} sizes="(max-width: 980px) 100vw, 320px" />
