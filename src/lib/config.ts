@@ -118,8 +118,12 @@ export type WhatsOnEvent = {
   // One-off events: ISO start and end. They drop off the page after `until`.
   startDate?: string;
   until?: string;
+  // Set when the client hasn't given a finish time: `until` still hides the card, but no endDate goes in the schema.
+  endUnconfirmed?: boolean;
   // One-off events: when tickets went on sale (schema offers.validFrom). Use the real date, never a guess.
   onSaleFrom?: string;
+  // Named act, only once the client has confirmed it (schema performer).
+  performer?: string;
 };
 
 export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
@@ -139,6 +143,23 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     until: "2027-01-01T01:00:00+11:00",
     // Tickets on the website pop-up from 4 Nov (commit 3edb6fa).
     onSaleFrom: "2026-11-04T17:40:00+11:00",
+  },
+  {
+    // Act, free entry and "party from 3pm" confirmed by Lucas, 23 Dec 2026. No set or finish time given.
+    slug: "new-years-day",
+    name: "New Year's Day",
+    image: "/images/whatson-new-years-day-2027.jpg",
+    alt: "New Year's Day at Elvina in Avalon Beach with Lose Yourself to Dance, Friday 1 January",
+    description:
+      "Start 2027 with Lose Yourself to Dance, all the way from Cardiff in the UK, playing 80s classics to house.",
+    price: "Free entry",
+    priceValue: 0,
+    when: "Friday 1 January, party from 3pm",
+    bookingUrl: BOOKING_URL,
+    startDate: "2027-01-01T15:00:00+11:00",
+    until: "2027-01-02T00:00:00+11:00",
+    endUnconfirmed: true,
+    performer: "Lose Yourself to Dance",
   },
   {
     slug: "aperitivo-time",

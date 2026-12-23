@@ -21,7 +21,7 @@ export default function WhatsOnPage() {
   const eventJsonLd = currentWhatsOnEvents().map((event) => ({
     "@context": "https://schema.org",
     "@type": event.startDate ? "Event" : "EventSeries",
-    ...(event.startDate ? { startDate: event.startDate, endDate: event.until } : {}),
+    ...(event.startDate ? { startDate: event.startDate, ...(event.endUnconfirmed ? {} : { endDate: event.until }) } : {}),
     name: event.name,
     description: event.description,
     image: `https://elvina.com.au${event.image}`,
@@ -45,18 +45,16 @@ export default function WhatsOnPage() {
       name: BUSINESS.name,
       url: "https://elvina.com.au",
     },
-    // No act is named yet (NYE DJs unconfirmed), so the venue is the performer.
-    performer: {
-      "@type": "Organization",
-      name: BUSINESS.name,
-      url: "https://elvina.com.au",
-    },
+    // The venue is the performer unless a confirmed act is named (NYE DJs unconfirmed).
+    performer: event.performer
+      ? { "@type": "PerformingGroup", name: event.performer }
+      : { "@type": "Organization", name: BUSINESS.name, url: "https://elvina.com.au" },
     offers: {
       "@type": "Offer",
       url: event.bookingUrl,
       availability: "https://schema.org/InStock",
       ...(event.onSaleFrom ? { validFrom: event.onSaleFrom } : {}),
-      ...(event.priceValue
+      ...(event.priceValue !== undefined
         ? { price: event.priceValue, priceCurrency: "AUD" }
         : {}),
     },
