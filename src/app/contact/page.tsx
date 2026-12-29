@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+// Refreshes hourly so the one-off holiday hours drop off by themselves (HOLIDAY_HOURS.until).
+export const revalidate = 3600;
+
 export default function ContactPage() {
   return (
     <>

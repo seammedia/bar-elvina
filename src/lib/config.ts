@@ -71,7 +71,7 @@ export const BUSINESS = {
 // Business Profile special hours; 24 Dec changed to closed, Lucas WhatsApp 13 Nov 5:28 pm). Shown under the regular hours until `until`.
 export const HOLIDAY_HOURS = {
   title: "Christmas & New Year",
-  until: "2027-01-04T00:00:00+11:00",
+  until: "2027-01-06T00:00:00+11:00",
   lines: [
     { days: "Mon 21 Dec", hours: "Closed" },
     { days: "Tue 22 Dec", hours: "3:00pm - late" },
@@ -87,6 +87,8 @@ export const HOLIDAY_HOURS = {
     { days: "Fri 1 Jan", hours: "3:00pm - late" },
     { days: "Sat 2 Jan", hours: "12:00pm - midnight" },
     { days: "Sun 3 Jan", hours: "12:00pm - 8:00pm" },
+    // One-off extra Tuesday, added 29 Dec 2026.
+    { days: "Tue 5 Jan", hours: "3:00pm - late" },
   ],
 };
 
@@ -225,8 +227,8 @@ export const POPUP = {
   id: "whats-on-visual-cards-2026-12-11",
   eyebrow: "What's On",
   title: "This week in Avalon",
-  note: "Open Christmas Day & holiday Tuesdays (22 & 29 Dec) ~ closed Christmas Eve.",
-  noteUntil: "2027-01-01T02:00:00+11:00",
+  note: "Open for holiday Tuesdays, 29 Dec & 5 Jan ~ 3pm to late.",
+  noteUntil: "2027-01-06T00:00:00+11:00",
   features: [
     {
       label: "Thu 31 Dec ~ from 6pm",
