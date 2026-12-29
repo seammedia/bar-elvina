@@ -12,7 +12,7 @@ export function Footer() {
               <img src="/logos/elvina-mermaid-white.svg" alt="Elvina" className="nav-logo" />
             </a>
             <p>
-              A coastal Mediterranean bar and kitchen in Avalon Village, Avalon Beach.
+              A coastal Mediterranean restaurant and bar in Avalon Village, Avalon Beach.
               Inviting. Breezy. Sun-soaked.
             </p>
             <div className="foot-social">
