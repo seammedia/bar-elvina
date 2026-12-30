@@ -56,7 +56,7 @@ export function Footer() {
           <div />
         </div>
         <div className="foot-bottom">
-          <div>© 2026 Elvina. All rights reserved. <a href="/privacy">Privacy policy</a>. Website by <a href="https://www.seammedia.com.au/">Seam Media</a></div>
+          <div>© {new Date().toLocaleDateString("en-AU", { timeZone: "Australia/Sydney", year: "numeric" })} Elvina. All rights reserved. <a href="/privacy">Privacy policy</a>. Website by <a href="https://www.seammedia.com.au/">Seam Media</a></div>
           <div>Avalon Beach, NSW</div>
         </div>
       </div>

@@ -10,7 +10,7 @@ export function Rooms() {
           <h2>Five spaces, one view.</h2>
           <p>
             The beauty of Elvina is the choice. Five distinct areas, each with
-            its own feel, from the intimate Foyer to the open Garden out back.
+            its own feel, from the intimate Private Dining Room to the open Garden Terrace out back.
             Something for every occasion.
           </p>
         </div>

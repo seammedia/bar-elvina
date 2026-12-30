@@ -50,7 +50,8 @@ export default function ContactPage() {
                     <div className="text">
                       Level One,<br />
                       50 Old Barrenjoey Rd,<br />
-                      Avalon Beach NSW 2107
+                      Avalon Beach NSW 2107<br />
+                      We&apos;re upstairs, up one flight of stairs.
                     </div>
                   </div>
                   <div className="visit-row">

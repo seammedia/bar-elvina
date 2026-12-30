@@ -98,6 +98,7 @@ export default function FunctionsPage() {
             <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--burnt-sienna)", margin: 0 }}>
               Each space has its own feel and capacity. Mix and match, or take the
               whole venue. We&apos;ll tailor food, drinks and styling to your event.
+              Elvina is upstairs, up one flight of stairs.
             </p>
           </div>
           <div className="rooms-grid">
