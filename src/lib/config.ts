@@ -92,6 +92,14 @@ export const HOLIDAY_HOURS = {
   ],
 };
 
+// One-off day shown in the footer, straight under the regular line it differs from. Hides itself after `until`.
+export const FOOTER_ONE_OFF_HOURS = {
+  under: "Fri",
+  days: "Fri 1 Jan",
+  hours: "3:00pm - late (New Year's Day)",
+  until: "2027-01-02T00:00:00+11:00",
+};
+
 export const TRADING_HOURS = [
   { days: "Wed-Thu", hours: BUSINESS.hours.wedThu },
   { days: "Fri", hours: BUSINESS.hours.fri },
@@ -111,6 +119,8 @@ export type WhatsOnEvent = {
   name: string;
   image: string;
   alt: string;
+  // One-off events: 1200x630 link preview image in /images/share.
+  shareImage?: string;
   description: string;
   price: string;
   priceValue?: number;
@@ -135,6 +145,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     name: "New Year's Eve White Party",
     image: "/images/whatson-nye-white-party-2026-12.jpg", // Margie's poster, page 1 only (2 Dec: "Just use the first one")
     alt: "New Year's Eve White Party at Elvina in Avalon Beach, Thursday 31 December",
+    shareImage: "nye-white-party.jpg",
     description:
       "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
     price: "$20 online, $25 on the door",
@@ -152,6 +163,7 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     name: "New Year's Day",
     image: "/images/whatson-new-years-day-2027.jpg",
     alt: "New Year's Day at Elvina in Avalon Beach with Lose Yourself to Dance, Friday 1 January",
+    shareImage: "new-years-day.jpg",
     description:
       "Start 2027 with Lose Yourself to Dance, all the way from Cardiff in the UK, playing 80s classics to house.",
     price: "Free entry",
@@ -211,6 +223,8 @@ export type PopupFeature = {
 export type PopupCard = {
   title: string;
   when: string;
+  // Replaces `when` until the given time, for a week with different hours.
+  whenOneOff?: { text: string; until: string };
   detail: string;
   image: string;
   imageAlt: string;
@@ -265,6 +279,8 @@ export const POPUP = {
     {
       title: "Weekend Lunch",
       when: "Fri-Sun ~ from 12pm",
+      // Fri 1 Jan 2027 opens at 3pm, so no Friday lunch that week.
+      whenOneOff: { text: "Sat-Sun ~ from 12pm", until: "2027-01-02T00:00:00+11:00" },
       detail: "Share plates & set menus",
       image: "/images/popup-weekend-lunch-2026-12.jpg",
       imageAlt: "Shared lunch plates on the table at Bar Elvina",
@@ -283,7 +299,7 @@ export const POPUP = {
 // Numbers from Lucas, 27 Nov: seated / standing. bookTable = guests can also book it as a table via SevenRooms.
 export type Room = {
   slug: string; name: string; capacity: string; seated: number; standing: number;
-  desc: string; image: string; gallery: string[]; intro: string; bestFor: string[]; notes: string[]; bookTable: boolean; plan?: string;
+  desc: string; image: string; shareImage: string; gallery: string[]; intro: string; bestFor: string[]; notes: string[]; bookTable: boolean; plan?: string;
 };
 export const ROOMS: Room[] = [
   {
@@ -293,6 +309,7 @@ export const ROOMS: Room[] = [
     seated: 20, standing: 30,
     desc: "Our inside dining room. Warm, intimate, the heart of the venue.",
     image: "/images/room-foyer.jpg",
+    shareImage: "dining-room.jpg",
     gallery: ["/images/spaces/dining-room-arched-windows.jpg"],
     intro: "The heart of Elvina: warm interiors, arched windows and a relaxed coastal feel. Take it for lunch or a group dinner, as part of the restaurant or just for your table.",
     bestFor: ["Celebrations and group dinners", "Group lunches", "Birthdays and anniversaries"],
@@ -306,6 +323,7 @@ export const ROOMS: Room[] = [
     seated: 30, standing: 50,
     desc: "Covered dining with the sea air. Cool in summer, warm in winter.",
     image: "/images/venue-terrace.jpg",
+    shareImage: "dining-terrace.jpg",
     gallery: [],
     intro: "Afternoon sun, open and airy, and connected to the restaurant. Cool and breezy in summer, heated in the cooler months.",
     bestFor: ["Group lunches", "Engagement parties", "Group celebrations"],
@@ -319,6 +337,7 @@ export const ROOMS: Room[] = [
     seated: 25, standing: 30,
     desc: "A private room at the back, yours for the evening.",
     image: "/images/room-function.jpg",
+    shareImage: "private-dining-room.jpg",
     gallery: [],
     plan: "/images/spaces/plan-private-dining-room.jpg",
     intro: "Elegant and secluded, for birthdays, family celebrations, corporate dinners and lunches. It opens onto the Garden Terrace and its private bar.",
@@ -333,6 +352,7 @@ export const ROOMS: Room[] = [
     seated: 20, standing: 40,
     desc: "An open-air garden out back. Lunch in the sun and drinks at golden hour.",
     image: "/images/room-garden.jpg",
+    shareImage: "garden-terrace.jpg",
     gallery: ["/images/spaces/garden-long-table.jpg"],
     intro: "Open-air, with natural light and sea air, and a private bar with its own drinks service. Made for aperitivo, cocktail parties and golden hour.",
     bestFor: ["Aperitivo and cocktail parties", "Engagements", "Golden hour drinks"],
@@ -346,6 +366,7 @@ export const ROOMS: Room[] = [
     seated: 12, standing: 20,
     desc: "A little bar setting for a drink, a snack, and a slow afternoon.",
     image: "/images/room-bar.jpg",
+    shareImage: "the-bar.jpg",
     gallery: ["/images/venue-bar.jpg"],
     intro: "Social and lively, by the window. Small drinks-led gatherings that can run into the evening.",
     bestFor: ["Smaller drinks-led events", "After-work drinks", "Pre-dinner aperitivo"],
@@ -360,6 +381,7 @@ export const EXCLUSIVE_HIRE = {
   name: "Exclusive Venue Hire",
   seated: 80, standing: 150,
   image: "/images/hero-terrace.jpg",
+  shareImage: "terrace.jpg",
   intro: "The whole venue, every space, completely private. For weddings and big celebrations, including Mondays and Tuesdays when we're closed to the public.",
   bestFor: ["Weddings and receptions", "Milestone birthdays", "End-of-year parties"],
 };

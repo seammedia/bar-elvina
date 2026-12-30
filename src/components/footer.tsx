@@ -43,7 +43,7 @@ export function Footer() {
           </div>
           <div className="foot-col">
             <h4>Hours</h4>
-            <TradingHours />
+            <TradingHours footer />
           </div>
           <div className="foot-col">
             <h4>Visit</h4>

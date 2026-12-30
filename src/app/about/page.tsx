@@ -4,12 +4,23 @@ import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
 import { IconPin, IconStar, Arrow } from "@/components/icons";
 import { BOOKING_URL } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
+
+const title = "Our Story | Elvina Avalon Beach";
+const description =
+  "Elvina is a neighbourhood restaurant and bar in Avalon Village, Avalon Beach, inspired by the relaxed spirit of the coastal Mediterranean.";
 
 export const metadata: Metadata = {
-  title: "Our Story | Elvina Avalon Beach",
-  description:
-    "Elvina is a neighbourhood restaurant and bar in Avalon Village, Avalon Beach, inspired by the relaxed spirit of the coastal Mediterranean.",
+  title,
+  description,
   alternates: { canonical: "/about" },
+  ...sharePreview({
+    title,
+    description,
+    path: "/about",
+    image: "toast.jpg",
+    alt: "Two margaritas raised in a toast on the terrace at Elvina",
+  }),
 };
 
 const values = [

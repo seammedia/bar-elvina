@@ -1784,6 +1784,13 @@ footer {
   font-style: italic;
   font-size: 12px;
 }
+.foot-col .hour-line-one-off,
+.foot-col .hour-line-one-off span:first-child {
+  color: #fdfaf0;
+}
+.foot-col .hour-line-one-off span:first-child {
+  white-space: nowrap;
+}
 .foot-bottom {
   border-top: 1px solid rgba(253, 250, 240, 0.12);
   padding: 22px 0;

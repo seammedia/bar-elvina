@@ -6,13 +6,26 @@ import { WhatsOn } from "@/components/whats-on";
 import { HolidayStrip } from "@/components/holiday-strip";
 import { Arrow } from "@/components/icons";
 import { BOOKING_URL, BUSINESS, currentWhatsOnEvents } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
 
-export const metadata: Metadata = {
-  title: "What's On in Avalon Beach | Elvina",
-  description:
-    "Book Aperitivo Time and $33 Wagyu Wednesday at Elvina in Avalon Beach.",
-  alternates: { canonical: "/whats-on" },
-};
+// While a one-off event is coming up, a shared link shows that event's poster and details.
+export function generateMetadata(): Metadata {
+  const title = "What's On in Avalon Beach | Elvina";
+  const description = "Book Aperitivo Time and $33 Wagyu Wednesday at Elvina in Avalon Beach.";
+  const next = currentWhatsOnEvents().find((event) => event.shareImage);
+  return {
+    title,
+    description,
+    alternates: { canonical: "/whats-on" },
+    ...sharePreview({
+      title: next ? `${next.name} | What's On at Elvina` : title,
+      description: next ? `${next.when}. ${next.description}` : description,
+      path: "/whats-on",
+      image: next?.shareImage ?? "toast.jpg",
+      alt: next?.alt ?? "Two margaritas raised in a toast on the terrace at Elvina",
+    }),
+  };
+}
 
 // Re-render hourly so dated events drop off after their date.
 export const revalidate = 3600;

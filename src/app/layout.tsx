@@ -4,7 +4,11 @@ import { GoogleTag } from "@/components/google-tag";
 import { MetaPixel } from "@/components/meta-pixel";
 import { SitePopup } from "@/components/site-popup";
 import { BOOKING_URL, BUSINESS } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
 import "./globals.css";
+
+// The footer is on every page and shows dated one-off hours, so all pages refresh hourly.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elvina.com.au"),
@@ -18,15 +22,14 @@ export const metadata: Metadata = {
     "wedding venue Avalon",
     "private dining Northern Beaches",
   ],
-  openGraph: {
+  ...sharePreview({
     title: "Restaurant and Bar in Avalon Beach | Elvina",
     description:
       "Coastal Mediterranean restaurant and bar in Avalon Beach. Lunch, dinner, drinks and private events.",
-    url: "https://elvina.com.au",
-    siteName: "Elvina",
-    locale: "en_AU",
-    type: "website",
-  },
+    path: "/",
+    image: "terrace.jpg",
+    alt: "The dining terrace at Elvina, Avalon Beach",
+  }),
   // Meta domain verification for the "Elvina" business portfolio (2595833570869622), 22 Oct 2026.
   // Google: Search Console property https://elvina.com.au/ for contact@seammedia.com.au, 28 Oct 2026.
   verification: {

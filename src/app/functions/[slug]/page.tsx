@@ -8,10 +8,11 @@ import { PageHeader } from "@/components/page-header";
 import { ContactForm } from "@/components/contact-form";
 import { IconMail, IconPhone, Arrow } from "@/components/icons";
 import { ROOMS, EXCLUSIVE_HIRE, BUSINESS, BOOKING_URL } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
 
 // One page per space (Lucas, 2 Dec 2026: "EACH space as its own page"), plus whole-venue hire.
 type Space = {
-  slug: string; name: string; seated: number; standing: number; image: string; gallery: string[];
+  slug: string; name: string; seated: number; standing: number; image: string; shareImage: string; gallery: string[];
   intro: string; bestFor: string[]; notes: string[]; bookTable: boolean; plan?: string;
 };
 
@@ -32,10 +33,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const space = find(slug);
   if (!space) return {};
+  const title = `${space.name} | Functions in Avalon Beach | Elvina`;
+  const description = `${space.name} at Elvina, Avalon Beach: seats ${space.seated}, stands ${space.standing}. ${space.bestFor.join(", ")}. Enquire online.`;
+  const path = `/functions/${space.slug}`;
   return {
-    title: `${space.name} | Functions in Avalon Beach | Elvina`,
-    description: `${space.name} at Elvina, Avalon Beach: seats ${space.seated}, stands ${space.standing}. ${space.bestFor.join(", ")}. Enquire online.`,
-    alternates: { canonical: `/functions/${space.slug}` },
+    title,
+    description,
+    alternates: { canonical: path },
+    ...sharePreview({ title, description, path, image: space.shareImage, alt: `${space.name} at Elvina, Avalon Beach` }),
   };
 }
 

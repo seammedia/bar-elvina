@@ -6,12 +6,23 @@ import { ContactForm } from "@/components/contact-form";
 import { IconPin, IconClock, IconMail, IconPhone } from "@/components/icons";
 import { BOOKING_URL } from "@/lib/config";
 import { TradingHours } from "@/components/trading-hours";
+import { sharePreview } from "@/lib/share";
+
+const title = "Visit Elvina | Avalon Beach Restaurant";
+const description =
+  "Find Elvina at Level One, 50 Old Barrenjoey Road, Avalon Beach NSW 2107. View trading hours, directions and contact details.";
 
 export const metadata: Metadata = {
-  title: "Visit Elvina | Avalon Beach Restaurant",
-  description:
-    "Find Elvina at Level One, 50 Old Barrenjoey Road, Avalon Beach NSW 2107. View trading hours, directions and contact details.",
+  title,
+  description,
   alternates: { canonical: "/contact" },
+  ...sharePreview({
+    title,
+    description,
+    path: "/contact",
+    image: "the-bar.jpg",
+    alt: "The Bar at Elvina, Avalon Beach",
+  }),
 };
 
 // Refreshes hourly so the one-off holiday hours drop off by themselves (HOLIDAY_HOURS.until).

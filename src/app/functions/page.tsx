@@ -6,12 +6,23 @@ import { Footer } from "@/components/footer";
 import { ContactForm } from "@/components/contact-form";
 import { IconMail, IconPhone, Arrow } from "@/components/icons";
 import { ROOMS, BUSINESS, EXCLUSIVE_HIRE, FUNCTION_PACK_URL } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
+
+const title = "Avalon Wedding Venue & Private Dining | Elvina";
+const description =
+  "Plan weddings, private dining, corporate events and group lunches at Elvina in Avalon Beach on Sydney's Northern Beaches. Explore five distinct spaces and enquire online.";
 
 export const metadata: Metadata = {
-  title: "Avalon Wedding Venue & Private Dining | Elvina",
-  description:
-    "Plan weddings, private dining, corporate events and group lunches at Elvina in Avalon Beach on Sydney's Northern Beaches. Explore five distinct spaces and enquire online.",
+  title,
+  description,
   alternates: { canonical: "/functions" },
+  ...sharePreview({
+    title,
+    description,
+    path: "/functions",
+    image: "garden-terrace.jpg",
+    alt: "Long table set for an event on the Garden Terrace at Elvina, Avalon Beach",
+  }),
 };
 
 const occasions = [

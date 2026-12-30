@@ -152,7 +152,7 @@ export function SitePopup() {
                   </div>
                   <div className="site-popup-card-body">
                     <strong>{card.title}</strong>
-                    <em>{card.when}</em>
+                    <em>{card.whenOneOff && now < new Date(card.whenOneOff.until).getTime() ? card.whenOneOff.text : card.when}</em>
                     <span>{card.detail}</span>
                   </div>
                 </a>

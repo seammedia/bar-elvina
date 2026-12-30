@@ -3,14 +3,25 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PageHeader } from "@/components/page-header";
 import { BUSINESS } from "@/lib/config";
+import { sharePreview } from "@/lib/share";
 
 // Privacy notice, 28 Oct 2026. Meta's Business Tools Terms expect one wherever the pixel runs.
 // If a tracker, form provider or booking system changes, update the matching section here.
+const title = "Privacy Policy | Elvina";
+const description =
+  "How Elvina in Avalon Beach collects, uses and looks after your personal information, including cookies, analytics and advertising.";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy | Elvina",
-  description:
-    "How Elvina in Avalon Beach collects, uses and looks after your personal information, including cookies, analytics and advertising.",
+  title,
+  description,
   alternates: { canonical: "/privacy" },
+  ...sharePreview({
+    title,
+    description,
+    path: "/privacy",
+    image: "terrace.jpg",
+    alt: "The dining terrace at Elvina, Avalon Beach",
+  }),
 };
 
 function External({ href, children }: { href: string; children: React.ReactNode }) {

@@ -5,12 +5,23 @@ import { PageHeader } from "@/components/page-header";
 import { MenuViewer } from "@/components/menu-viewer";
 import { BOOKING_URL } from "@/lib/config";
 import { FOOD, SET_MENUS, DRINKS, SPIRITS, WINES, MENU_FOOTNOTE, type MenuGroup } from "@/lib/menu-text";
+import { sharePreview } from "@/lib/share";
+
+const title = "Menu | Avalon Beach Restaurant | Elvina";
+const description =
+  "Elvina's summer coastal Mediterranean menu in Avalon Beach: sharing plates, $69 and $89 set menus, cocktails, spritzes and an eclectic wine list.";
 
 export const metadata: Metadata = {
-  title: "Menu | Avalon Beach Restaurant | Elvina",
-  description:
-    "Elvina's summer coastal Mediterranean menu in Avalon Beach: sharing plates, $69 and $89 set menus, cocktails, spritzes and an eclectic wine list.",
+  title,
+  description,
   alternates: { canonical: "/menu" },
+  ...sharePreview({
+    title,
+    description,
+    path: "/menu",
+    image: "menu.jpg",
+    alt: "Shared plates on the table at Elvina, Avalon Beach",
+  }),
 };
 
 function Group({ group }: { group: MenuGroup }) {
