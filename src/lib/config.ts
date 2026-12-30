@@ -126,6 +126,8 @@ export type WhatsOnEvent = {
   priceValue?: number;
   when: string;
   bookingUrl: string;
+  // Online tickets finished, door sales only: shown in place of the booking links.
+  bookingClosed?: string;
   schedules?: EventSchedule[];
   // One-off events: ISO start and end. They drop off the page after `until`.
   startDate?: string;
@@ -148,10 +150,12 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     shareImage: "nye-white-party.jpg",
     description:
       "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
-    price: "$20 online, $25 on the door",
-    priceValue: 20,
+    price: "$25 on the door",
+    priceValue: 25,
     when: "Thursday 31 December, from 6pm",
     bookingUrl: "https://www.sevenrooms.com/xjgGhFsa",
+    // Lucas, WhatsApp 31 Dec 2026, 8:54 am: taking people on the door.
+    bookingClosed: "Online bookings are closed. Tickets are $25 on the door.",
     startDate: "2026-12-31T18:00:00+11:00",
     until: "2027-01-01T01:00:00+11:00",
     // Tickets on the website pop-up from 4 Nov (commit 3edb6fa).
@@ -215,8 +219,9 @@ export type PopupFeature = {
   text: string;
   image: string;
   imageAlt: string;
-  href: string;
-  cta: string;
+  // Leave both out when there is nothing to book online.
+  href?: string;
+  cta?: string;
   until: string;
 };
 
@@ -238,7 +243,7 @@ export type PopupCard = {
 // changes so returning visitors see it again; set `enabled: false` to switch it off.
 export const POPUP = {
   enabled: true,
-  id: "whats-on-visual-cards-2026-12-11",
+  id: "whats-on-nye-door-tickets-2026-12-31",
   eyebrow: "What's On",
   title: "This week in Avalon",
   note: "Open for holiday Tuesdays, 29 Dec & 5 Jan ~ 3pm to late.",
@@ -247,11 +252,9 @@ export const POPUP = {
     {
       label: "Thu 31 Dec ~ from 6pm",
       title: "NYE White Party",
-      text: "$20 online incl. Margarita on arrival, midnight sparkling tower & surprise DJ guest.",
+      text: "Online bookings are closed. Tickets are $25 on the door. Margarita on arrival, midnight sparkling tower & surprise DJ guest.",
       image: "/images/whatson-nye-white-party-2026-12.jpg",
       imageAlt: "New Year's Eve White Party poster at Bar Elvina",
-      href: "https://www.sevenrooms.com/xjgGhFsa",
-      cta: "Get NYE Tickets",
       until: "2027-01-01T02:00:00+11:00",
     },
   ] as PopupFeature[],

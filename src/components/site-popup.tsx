@@ -64,6 +64,16 @@ export function SitePopup() {
 
   const now = Date.now();
   const activeFeature = POPUP.features.find((f) => now < new Date(f.until).getTime());
+  const featurePoster = activeFeature && (
+    <Image
+      src={activeFeature.image}
+      alt={activeFeature.imageAlt}
+      width={1080}
+      height={1350}
+      sizes="(max-width: 720px) 136px, 380px"
+      priority
+    />
+  );
   const showNote = Boolean(POPUP.note && (!POPUP.noteUntil || now < new Date(POPUP.noteUntil).getTime()));
 
   return (
@@ -88,36 +98,35 @@ export function SitePopup() {
         <div className={`site-popup-panel${activeFeature ? " has-feature" : ""}`}>
           {activeFeature && (
             <div className="site-popup-hero">
-              <a
-                href={activeFeature.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-popup-hero-poster"
-                onClick={() => dismiss("popup_book")}
-                aria-label={`${activeFeature.title} - ${activeFeature.cta}`}
-              >
-                <Image
-                  src={activeFeature.image}
-                  alt={activeFeature.imageAlt}
-                  width={1080}
-                  height={1350}
-                  sizes="(max-width: 720px) 136px, 380px"
-                  priority
-                />
-              </a>
-              <div className="site-popup-hero-copy">
-                <span className="site-popup-feature-label">{activeFeature.label}</span>
-                <h3>{activeFeature.title}</h3>
-                <p>{activeFeature.text}</p>
+              {activeFeature.href ? (
                 <a
                   href={activeFeature.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-tan site-popup-hero-cta"
+                  className="site-popup-hero-poster"
                   onClick={() => dismiss("popup_book")}
+                  aria-label={`${activeFeature.title} - ${activeFeature.cta}`}
                 >
-                  {activeFeature.cta}
+                  {featurePoster}
                 </a>
+              ) : (
+                <div className="site-popup-hero-poster">{featurePoster}</div>
+              )}
+              <div className="site-popup-hero-copy">
+                <span className="site-popup-feature-label">{activeFeature.label}</span>
+                <h3>{activeFeature.title}</h3>
+                <p>{activeFeature.text}</p>
+                {activeFeature.href && activeFeature.cta && (
+                  <a
+                    href={activeFeature.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-tan site-popup-hero-cta"
+                    onClick={() => dismiss("popup_book")}
+                  >
+                    {activeFeature.cta}
+                  </a>
+                )}
               </div>
             </div>
           )}

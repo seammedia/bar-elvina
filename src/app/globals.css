@@ -1331,6 +1331,10 @@ section {
   line-height: 1.7;
   text-transform: none;
 }
+.whatson-content > .whatson-closed {
+  margin: 0;
+  font-weight: 600;
+}
 .whatson-content dl {
   width: 100%;
   margin: auto 0 26px;

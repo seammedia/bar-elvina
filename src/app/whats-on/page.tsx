@@ -64,8 +64,8 @@ export default function WhatsOnPage() {
       : { "@type": "Organization", name: BUSINESS.name, url: "https://elvina.com.au" },
     offers: {
       "@type": "Offer",
-      url: event.bookingUrl,
-      availability: "https://schema.org/InStock",
+      url: event.bookingClosed ? `https://elvina.com.au/whats-on#${event.slug}` : event.bookingUrl,
+      availability: event.bookingClosed ? "https://schema.org/InStoreOnly" : "https://schema.org/InStock",
       ...(event.onSaleFrom ? { validFrom: event.onSaleFrom } : {}),
       ...(event.priceValue !== undefined
         ? { price: event.priceValue, priceCurrency: "AUD" }
