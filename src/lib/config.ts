@@ -150,12 +150,12 @@ export const WHATS_ON_EVENTS: WhatsOnEvent[] = [
     shareImage: "nye-white-party.jpg",
     description:
       "White dress-up, best attire prize, two DJs including a surprise guest, a Margarita on arrival and a sparkling tower at midnight.",
-    price: "$25 on the door",
+    price: "$25 on the door, subject to capacity",
     priceValue: 25,
     when: "Thursday 31 December, from 6pm",
     bookingUrl: "https://www.sevenrooms.com/xjgGhFsa",
-    // Lucas, WhatsApp 31 Dec 2026, 8:54 am: taking people on the door.
-    bookingClosed: "Online bookings are closed. Tickets are $25 on the door.",
+    // Updated 31 Dec 2026: door entry continues, depending on capacity.
+    bookingClosed: "Online tickets are sold out. Limited entry may be available on the door for $25, subject to capacity.",
     startDate: "2026-12-31T18:00:00+11:00",
     until: "2027-01-01T01:00:00+11:00",
     // Tickets on the website pop-up from 4 Nov (commit 3edb6fa).
@@ -243,7 +243,7 @@ export type PopupCard = {
 // changes so returning visitors see it again; set `enabled: false` to switch it off.
 export const POPUP = {
   enabled: true,
-  id: "whats-on-nye-door-tickets-2026-12-31",
+  id: "whats-on-nye-sold-out-online-2026-12-31",
   eyebrow: "What's On",
   title: "This week in Avalon",
   note: "Open for holiday Tuesdays, 29 Dec & 5 Jan ~ 3pm to late.",
@@ -252,7 +252,7 @@ export const POPUP = {
     {
       label: "Thu 31 Dec ~ from 6pm",
       title: "NYE White Party",
-      text: "Online bookings are closed. Tickets are $25 on the door. Margarita on arrival, midnight sparkling tower & surprise DJ guest.",
+      text: "Online tickets are sold out. Limited entry may be available on the door for $25, subject to capacity. Margarita on arrival, midnight sparkling tower & surprise DJ guest.",
       image: "/images/whatson-nye-white-party-2026-12.jpg",
       imageAlt: "New Year's Eve White Party poster at Bar Elvina",
       until: "2027-01-01T02:00:00+11:00",
